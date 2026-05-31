@@ -1,51 +1,8 @@
 import { useState } from "react";
 import COMBOS_DB from './combos.json';
 import CHAR_DATA from './char_data';
-
-const FIGHTERS_DB = {
-  "Mortal Kombat 1": {
-    platform: "PS5 / Xbox / PC",
-    coverGrad: ["#8B0000","#FF4500","#1a0a00"],
-    coverLabel: "MK1",
-    coverEmoji: "☠️",
-    characters: ["Andy Bogard", "B. Jenet", "Billy Kane", "Blue Mary", "Chun-Li (CotW)", "Cristiano Ronaldo", "Gato", "Hokutomaru", "Hotaru Futaba", "Joe Higashi", "Kain R. Heinlein", "Ken Masters (CotW)", "Kevin Rian", "Kim Dong Hwan", "Kim Jae Hoon", "Mai Shiranui", "Marco Rodrigues", "Mr. Big", "Nightmare Geese", "Preecha", "Rock Howard", "Salvatore Ganacci", "Terry Bogard", "Tizoc", "Vox Reaper", "Wolfgang Krauser"],
-  },
-  "Street Fighter 6": {
-    platform: "PS4/PS5 / Xbox / PC",
-    coverGrad: ["#1a1a8c","#e63b2e","#0a0a1a"],
-    coverLabel: "SF6",
-    coverEmoji: "👊",
-    characters: ["AKI", "Akuma", "Blanka", "Cammy", "Chun-Li", "Dee Jay", "Dhalsim", "Ed", "Elena", "Guile", "Honda", "JP", "Jamie", "Juri", "Ken", "Kimberly", "Lily", "Luke", "M. Bison", "Mai (SF6)", "Manon", "Marisa", "Rashid", "Ryu", "Terry (SF6)", "Zangief"],
-  },
-  "Tekken 8": {
-    platform: "PS5 / Xbox / PC",
-    coverGrad: ["#0a0a0a","#c0a060","#1a1000"],
-    coverLabel: "T8",
-    coverEmoji: "⚡",
-    characters: ["Alisa", "Anna", "Armor King", "Asuka", "Azucena", "Bryan", "Claudio", "Clive", "Devil Jin", "Dragunov", "Eddy", "Fahkumram", "Feng", "Heihachi", "Hwoarang", "Jack-8", "Jin Kazama", "Jun Kazama", "Kazuya", "King", "Kuma", "Lars", "Law", "Lee", "Leroy", "Lidia", "Lili", "Nina Williams", "Panda", "Paul Phoenix", "Raven", "Reina", "Shaheen", "Steve", "Victor", "Xiaoyu", "Yoshimitsu", "Zafina"],
-  },
-  "Guilty Gear Strive": {
-    platform: "PS4/PS5 / Xbox / PC",
-    coverGrad: ["#1a0a2e","#e63b8c","#0a0015"],
-    coverLabel: "GGS",
-    coverEmoji: "🗡️",
-    characters: ["Asuka R#", "Axl Low", "Baiken", "Bedman?", "Bridget", "Chipp", "Elphelt", "Faust", "Giovanna", "Goldlewis", "Happy Chaos", "I-No", "Jack-O", "Ky Kiske", "Leo", "May", "Millia Rage", "Nagoriyuki", "Potemkin", "Queen Dizzy", "Ramlethal", "Sin Kiske", "Sol Badguy", "Testament", "Unika", "Venom", "Zato-1"],
-  },
-  "Dragon Ball FighterZ": {
-    platform: "PS4/PS5 / Xbox / PC / Switch",
-    coverGrad: ["#0a1a3e","#ff8c00","#1a0a00"],
-    coverLabel: "DBFZ",
-    coverEmoji: "🔥",
-    characters: ["Adult Gohan", "Android 18", "Android 21", "Bardock", "Beerus", "Broly", "Cell", "Cooler", "Frieza", "Gogeta", "Gohan", "Goku", "Goku Black", "Gotenks", "Hit", "Kefla", "Nappa", "Piccolo", "Trunks", "Vegeta", "Vegito", "Zamasu"],
-  },
-  "Fatal Fury: City of the Wolves": {
-    platform: "PS4/PS5 / Xbox Series / PC",
-    coverGrad: ["#0a1520","#e8a020","#3a0a00"],
-    coverLabel: "CotW",
-    coverEmoji: "🐺",
-    characters: ["Andy Bogard", "B. Jenet", "Billy Kane", "Blue Mary", "Chun-Li (CotW)", "Cristiano Ronaldo", "Gato", "Hokutomaru", "Hotaru Futaba", "Joe Higashi", "Kain R. Heinlein", "Ken Masters (CotW)", "Kevin Rian", "Kim Dong Hwan", "Kim Jae Hoon", "Mai Shiranui", "Marco Rodrigues", "Mr. Big", "Nightmare Geese", "Preecha", "Rock Howard", "Salvatore Ganacci", "Terry Bogard", "Tizoc", "Vox Reaper", "Wolfgang Krauser"],
-  },
-};
+import FIGHTERS_DB from './fighters_db.json'
+import TEKKEN8_PORTRAITS from './tekken8_portaits.json'
 
 // ─── PS SVG Icons ─────────────────────────────────────────────────────────────
 function PSSquare({ size = 22 }) {
@@ -269,48 +226,6 @@ function GameCover({ game }) {
     </svg>
   );
 }
-
-// ─── Character Portrait — mapped images and SVG fallback ──────────────────────
-const TEKKEN8_PORTRAITS = {
-  "Alisa": "/avatars/tekken8/Alisa_New.webp",
-  "Anna": "/avatars/tekken8/Anna_New.webp",
-  "Armor King": "/avatars/tekken8/Armor_King.webp",
-  "Asuka": "/avatars/tekken8/Asuka_New.webp",
-  "Azucena": "/avatars/tekken8/Azucena_New.webp",
-  "Bryan": "/avatars/tekken8/Bryan_Fury_New.webp",
-  "Claudio": "/avatars/tekken8/Claudio_Serafino_New.webp",
-  "Clive": "/avatars/tekken8/Clive_Render_3.webp",
-  "Devil Jin": "/avatars/tekken8/Devil_Jin_New.webp",
-  "Dragunov": "/avatars/tekken8/Sergei_Dragunov_New.webp",
-  "Eddy": "/avatars/tekken8/Eddy_Render_V2.webp",
-  "Fahkumram": "/avatars/tekken8/Fahkumram_New.webp",
-  "Feng": "/avatars/tekken8/Feng_Wei_New.webp",
-  "Heihachi": "/avatars/tekken8/Heihachi_Render.webp",
-  "Hwoarang": "/avatars/tekken8/Hwoarang_New.webp",
-  "Jack-8": "/avatars/tekken8/Jack_8_New.webp",
-  "Jin Kazama": "/avatars/tekken8/Jin_New.webp",
-  "Jun Kazama": "/avatars/tekken8/Jun_Kazama_New.webp",
-  "Kazuya": "/avatars/tekken8/Kazuya_Mishima_New.webp",
-  "King": "/avatars/tekken8/King_New.webp",
-  "Kuma": "/avatars/tekken8/Kuma_New.webp",
-  "Lars": "/avatars/tekken8/Lars_Alexandersson_New.webp",
-  "Law": "/avatars/tekken8/Marshall_Law_New.webp",
-  "Lee": "/avatars/tekken8/Lee_New.webp",
-  "Leroy": "/avatars/tekken8/Leroy_Smith_New.webp",
-  "Lidia": "/avatars/tekken8/Lidia_New.webp",
-  "Lili": "/avatars/tekken8/Lili_New.webp",
-  "Xiaoyu": "/avatars/tekken8/Ling_Xiaoyu_New.webp",
-  "Nina Williams": "/avatars/tekken8/Nina_Williams_New.webp",
-  "Panda": "/avatars/tekken8/Panda_New.webp",
-  "Paul Phoenix": "/avatars/tekken8/Paul_Phoenix_New_2.webp",
-  "Raven": "/avatars/tekken8/Raven_New.webp",
-  "Reina": "/avatars/tekken8/Reina_New.webp",
-  "Shaheen": "/avatars/tekken8/Shaheen_New.webp",
-  "Steve": "/avatars/tekken8/Steve_Fox_New.webp",
-  "Victor": "/avatars/tekken8/Victor_Chevalier_New.webp",
-  "Yoshimitsu": "/avatars/tekken8/Yoshimitsu_New.webp",
-  "Zafina": "/avatars/tekken8/Zafina_New.webp"
-};
 
 function CharPortrait({ char, game, size = 80 }) {
   const imgUrl = game === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : null;
