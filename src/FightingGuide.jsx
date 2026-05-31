@@ -101,107 +101,232 @@ function DirArrow({ dir, size = 20 }) {
   );
 }
 
+// ─── Arcade Numpad Direction ─────────────────────────────────────────────────
+// Numpad notation: 7↖ 8↑ 9↗ / 4← 5N 6→ / 1↙ 2↓ 3↘
+const DIR_TO_NUM = {"↖":"7","↑":"8","↗":"9","←":"4","N":"5","→":"6","↙":"1","↓":"2","↘":"3"};
+const NUM_COLORS = {
+    "7":"#60A5FA","8":"#60A5FA","9":"#60A5FA",
+    "4":"#60A5FA","5":"#555",   "6":"#60A5FA",
+    "1":"#60A5FA","2":"#60A5FA","3":"#60A5FA"
+};
+
+function ArcadeDir({ dir, size = 24 }) {
+    const num = DIR_TO_NUM[dir] || dir;
+    const col = NUM_COLORS[num] || "#aaa";
+    // Draw a mini numpad cell with the number and a tiny arrow
+    const arrows = {"↑":"▲","↓":"▼","←":"◀","→":"▶","↗":"▲","↘":"▼","↙":"▼","↖":"▲"};
+    return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="1" width="22" height="22" rx="5" fill={col+"18"} stroke={col} strokeWidth="1.5"/>
+            <text x="12" y="15" textAnchor="middle" fill={col} fontSize="13"
+                  fontFamily="'Share Tech Mono',monospace" fontWeight="700">{num}</text>
+        </svg>
+    );
+}
+
+const ARCADE_DOT_MAP = {
+    "□":  [1,0,0,0],  // LP  (1)
+    "△":  [0,1,0,0],  // RP  (2)
+    "○":  [0,0,1,0],  // LK  (3)
+    "✕":  [0,0,0,1],  // RK  (4)
+    "L1": [1,1,0,0],  // LP+RP (1+2)
+    "L2": [0,0,1,1],  // LK+RK (3+4)
+    "R1": [0,1,1,0],  // RP+LK (2+3)
+    "R2": [1,1,1,1],  // All   (1+2+3+4)
+};
+
+const XBOX_DOT_MAP = {
+    "X": [1,0,0,0], "Y": [0,1,0,0], "B": [0,0,1,0], "A": [0,0,0,1],
+    "LB":[1,1,0,0],"LT":[0,0,1,1],"RB":[0,1,1,0],"RT":[1,1,1,1],
+};
+
+function DotGrid({ dots, size = 28 }) {
+    // dots = [tl, tr, bl, br]
+    const R = size * 0.22;    // dot radius
+    const gap = size * 0.24;  // gap between dot centres
+    const cx = size / 2;
+    const cy = size / 2;
+    const positions = [
+        [cx - gap, cy - gap],  // top-left
+        [cx + gap, cy - gap],  // top-right
+        [cx - gap, cy + gap],  // bottom-left
+        [cx + gap, cy + gap],  // bottom-right
+    ];
+    return (
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none">
+            {positions.map(([x, y], i) => (
+                <circle key={i} cx={x} cy={y} r={R}
+                        fill={dots[i] ? "#e03050" : "#cccccc"}
+                        opacity={dots[i] ? 1 : 0.55}
+                />
+            ))}
+        </svg>
+    );
+}
+
+function ArcadeButton({ label, color, size = 28 }) {
+    // If we have a dot map entry, render dot grid; otherwise fallback to label
+    const dots = ARCADE_DOT_MAP[label] || XBOX_DOT_MAP[label];
+    if (dots) return <DotGrid dots={dots} size={size}/>;
+    // Fallback for unknown tokens
+    return (
+        <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" fill="#333" stroke="#555" strokeWidth="1"/>
+            <text x="14" y="19" textAnchor="middle" fill="#aaa" fontSize="9"
+                  fontFamily="'Rajdhani',sans-serif" fontWeight="700">{label}</text>
+        </svg>
+    );
+}
+
+function ArcadeArrow({ dir, size = 28 }) {
+    const paths = {
+        "↑":  "M14 22 L14 6 M8 12 L14 6 L20 12",
+        "↓":  "M14 6 L14 22 M8 16 L14 22 L20 16",
+        "←":  "M22 14 L6 14 M12 8 L6 14 L12 20",
+        "→":  "M6 14 L22 14 M16 8 L22 14 L16 20",
+        "↗":  "M7 17 L17 7 M11 7 L17 7 L17 13",
+        "↘":  "M7 7 L17 17 M11 17 L17 17 L17 11",
+        "↙":  "M17 7 L7 17 M7 11 L7 17 L13 17",
+        "↖":  "M17 17 L7 7 M7 13 L7 7 L13 7",
+    };
+    return (
+        <svg width={size} height={size} viewBox="0 0 28 28" fill="none">
+            <path d={paths[dir] || ""} stroke="white" strokeWidth="2.5"
+                  strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        </svg>
+    );
+}
+
+function ArcadeSep() {
+    return (
+        <svg width={14} height={20} viewBox="0 0 14 20" fill="none">
+            <polygon points="2,4 12,10 2,16" fill="#22c55e"/>
+        </svg>
+    );
+}
+
+
+
 function ButtonToken({ token, controlType }) {
-  const s = 22;
-  if (controlType === "PS") {
-    if (token === "□") return <PSSquare size={s}/>;
-    if (token === "△") return <PSTriangle size={s}/>;
-    if (token === "✕" || token === "X") return <PSCross size={s}/>;
-    if (token === "○") return <PSCircle size={s}/>;
-    if (token === "L1") return <PSBumper label="L1" size={s}/>;
-    if (token === "L2") return <PSBumper label="L2" size={s}/>;
-    if (token === "R1") return <PSBumper label="R1" size={s}/>;
-    if (token === "R2") return <PSBumper label="R2" size={s}/>;
-  }
-  if (controlType === "Xbox") {
-    if (token === "A") return <XboxA size={s}/>;
-    if (token === "B") return <XboxB size={s}/>;
-    if (token === "X") return <XboxX size={s}/>;
-    if (token === "Y") return <XboxY size={s}/>;
-    if (token === "LB") return <XboxBumper label="LB" size={s}/>;
-    if (token === "LT") return <XboxBumper label="LT" size={s}/>;
-    if (token === "RB") return <XboxBumper label="RB" size={s}/>;
-    if (token === "RT") return <XboxBumper label="RT" size={s}/>;
-  }
-  if (["↑","↓","←","→","↗","↘","↙","↖"].includes(token)) return <DirArrow dir={token} size={s}/>;
-  if (token === "~") return <span style={{ color: "#e63b2e", fontSize: 14, fontWeight: 700, margin: "0 1px" }}>~</span>;
-  if (token === "+") return <span style={{ color: "#ff8c00", fontSize: 14, fontWeight: 700, margin: "0 1px" }}>+</span>;
-  return <span style={{ color: "#aaa", fontSize: 13, fontFamily: "monospace", margin: "0 1px" }}>{token}</span>;
+    const s = 22;
+
+    // ── Arcade mode ─────────────────────────────────────────────────────────────
+    if (controlType === "Arcade") {
+        if (["↑","↓","←","→","↗","↘","↙","↖"].includes(token)) return <ArcadeArrow dir={token} size={28}/>;
+        const arcadeMap = {
+            "□":"□","△":"△","○":"○","✕":"✕",
+            "L1":"L1","L2":"L2","R1":"R1","R2":"R2",
+        };
+        if (arcadeMap[token]) return <ArcadeButton label={token} size={30}/>;
+        if (token === ",") return <ArcadeSep/>;
+        if (token === "+") return <span style={{ color:"#22c55e", fontSize:14, fontWeight:700, margin:"0 2px" }}>+</span>;
+        return <span style={{ color:"#aaa", fontSize:13, fontFamily:"monospace", margin:"0 2px" }}>{token}</span>;
+    }
+
+    // ── PS mode ──────────────────────────────────────────────────────────────────
+    if (controlType === "PS") {
+        if (token === "□") return <PSSquare size={s}/>;
+        if (token === "△") return <PSTriangle size={s}/>;
+        if (token === "✕" || token === "X") return <PSCross size={s}/>;
+        if (token === "○") return <PSCircle size={s}/>;
+        if (token === "L1") return <PSBumper label="L1" size={s}/>;
+        if (token === "L2") return <PSBumper label="L2" size={s}/>;
+        if (token === "R1") return <PSBumper label="R1" size={s}/>;
+        if (token === "R2") return <PSBumper label="R2" size={s}/>;
+    }
+    // ── Xbox mode ────────────────────────────────────────────────────────────────
+    if (controlType === "Xbox") {
+        if (token === "A") return <XboxA size={s}/>;
+        if (token === "B") return <XboxB size={s}/>;
+        if (token === "X") return <XboxX size={s}/>;
+        if (token === "Y") return <XboxY size={s}/>;
+        if (token === "LB") return <XboxBumper label="LB" size={s}/>;
+        if (token === "LT") return <XboxBumper label="LT" size={s}/>;
+        if (token === "RB") return <XboxBumper label="RB" size={s}/>;
+        if (token === "RT") return <XboxBumper label="RT" size={s}/>;
+    }
+    if (["↑","↓","←","→","↗","↘","↙","↖"].includes(token)) return <DirArrow dir={token} size={s}/>;
+    if (token === "~") return <span style={{ color: "#e63b2e", fontSize: 14, fontWeight: 700, margin: "0 1px" }}>~</span>;
+    if (token === "+") return <span style={{ color: "#ff8c00", fontSize: 14, fontWeight: 700, margin: "0 1px" }}>+</span>;
+    if (token === ",") return <span style={{ color:"#555", fontSize:14, margin:"0 2px" }}>›</span>;
+    return <span style={{ color: "#aaa", fontSize: 13, fontFamily: "monospace", margin: "0 1px" }}>{token}</span>;
 }
 
 function tokeniseInput(input) {
-  // Split on spaces, treat "," as its own token
-  const raw = input.split(/(\s+|,)/).filter(s => s && s.trim());
-  const tokens = [];
-  raw.forEach(part => {
-    if (part === ",") { tokens.push(","); return; }
-    const chars = [...part];
-    let buf = "";
-    chars.forEach(ch => {
-      if (["↑","↓","←","→","↗","↘","↙","↖"].includes(ch)) {
-        if (buf) { tokens.push(buf); buf = ""; }
-        tokens.push(ch);
-      } else { buf += ch; }
+    // Split on spaces, treat "," as its own token
+    const raw = input.split(/(\s+|,)/).filter(s => s && s.trim());
+    const tokens = [];
+    raw.forEach(part => {
+        if (part === ",") { tokens.push(","); return; }
+        const chars = [...part];
+        let buf = "";
+        chars.forEach(ch => {
+            if (["↑","↓","←","→","↗","↘","↙","↖"].includes(ch)) {
+                if (buf) { tokens.push(buf); buf = ""; }
+                tokens.push(ch);
+            } else { buf += ch; }
+        });
+        if (buf) tokens.push(buf);
     });
-    if (buf) tokens.push(buf);
-  });
-  return tokens;
+    return tokens;
 }
 
 function ComboInput({ input, controlType }) {
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", padding: "6px 0" }}>
-      {tokeniseInput(input).map((tok, i) => (
-        <span key={i} style={{ display: "inline-flex", alignItems: "center" }}>
+    return (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", padding: "6px 0" }}>
+            {tokeniseInput(input).map((tok, i) => (
+                <span key={i} style={{ display: "inline-flex", alignItems: "center" }}>
           <ButtonToken token={tok} controlType={controlType} />
         </span>
-      ))}
-    </div>
-  );
+            ))}
+        </div>
+    );
 }
 
 function ComboCard({ combo, controlType, index }) {
-  return (
-    <div style={{
-      background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
-      border: "1px solid #e63b2e33", borderRadius: 12, padding: "16px 18px", marginBottom: 12,
-      position: "relative", overflow: "hidden",
-      animation: `fadeSlideIn 0.3s ease ${index * 0.08}s both`
-    }}>
-      {/* Left accent bar — colored by category */}
-      {(() => {
-        const catCol = { combo:"#e63b2e,#ff8c00", brutality:"#9333ea,#c026d3", fatality:"#dc2626,#ff0000", super:"#f59e0b,#fbbf24", rage:"#ef4444,#f97316", overdrive:"#06b6d4,#0ea5e9" };
-        const grad = catCol[combo.category] || "e63b2e,#ff8c00";
-        return <div style={{ position: "absolute", top: 0, left: 0, width: 3, height: "100%", background: `linear-gradient(180deg, #${grad})` }} />;
-      })()}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
+    return (
+        <div style={{
+            background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
+            border: "1px solid #e63b2e33", borderRadius: 12, padding: "16px 18px", marginBottom: 12,
+            position: "relative", overflow: "hidden",
+            animation: `fadeSlideIn 0.3s ease ${index * 0.08}s both`
+        }}>
+            {/* Left accent bar — colored by category */}
+            {(() => {
+                const catCol = { combo:"#e63b2e,#ff8c00", brutality:"#9333ea,#c026d3", fatality:"#dc2626,#ff0000", super:"#f59e0b,#fbbf24", rage:"#ef4444,#f97316", overdrive:"#06b6d4,#0ea5e9" };
+                const grad = catCol[combo.category] || "e63b2e,#ff8c00";
+                return <div style={{ position: "absolute", top: 0, left: 0, width: 3, height: "100%", background: `linear-gradient(180deg, #${grad})` }} />;
+            })()}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
         <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 15, color: "#ff8c00", textTransform: "uppercase", letterSpacing: 1, flex: 1, marginRight: 8 }}>
           {combo.name}
         </span>
-        <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
-          {/* Category badge */}
-          {(() => {
-            const cfg = { combo:["Комбо","#e63b2e"], brutality:["Бруталити","#9333ea"], fatality:["Фаталити","#dc2626"], super:["Супер","#f59e0b"], rage:["Rage","#ef4444"], overdrive:["OD","#06b6d4"] };
-            const [label, col] = cfg[combo.category] || ["?","#666"];
-            return <span style={{ fontSize: 10, fontFamily:"'Rajdhani',sans-serif", fontWeight:700, padding:"2px 7px", borderRadius:20, background: col+"22", color: col, border:`1px solid ${col}44` }}>{label}</span>;
-          })()}
-          {/* Difficulty badge — only for combos */}
-          {combo.difficulty && combo.difficulty !== "-" && (
-            <span style={{
-              fontSize: 10, fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, padding: "2px 7px", borderRadius: 20,
-              background: combo.difficulty === "Easy" ? "#2d6a2d" : combo.difficulty === "Medium" ? "#6a4e2d" : "#6a2d2d",
-              color: combo.difficulty === "Easy" ? "#6eff6e" : combo.difficulty === "Medium" ? "#ffcc66" : "#ff6666",
-            }}>{combo.difficulty}</span>
-          )}
+                <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
+                    {/* Category badge */}
+                    {(() => {
+                        const cfg = { combo:["Комбо","#e63b2e"], brutality:["Бруталити","#9333ea"], fatality:["Фаталити","#dc2626"], super:["Супер","#f59e0b"], rage:["Rage","#ef4444"], overdrive:["OD","#06b6d4"] };
+                        const [label, col] = cfg[combo.category] || ["?","#666"];
+                        return <span style={{ fontSize: 10, fontFamily:"'Rajdhani',sans-serif", fontWeight:700, padding:"2px 7px", borderRadius:20, background: col+"22", color: col, border:`1px solid ${col}44` }}>{label}</span>;
+                    })()}
+                    {/* Difficulty badge — only for combos */}
+                    {combo.difficulty && combo.difficulty !== "-" && (
+                        <span style={{
+                            fontSize: 10, fontFamily: "'Rajdhani', sans-serif", fontWeight: 600, padding: "2px 7px", borderRadius: 20,
+                            background: combo.difficulty === "Easy" ? "#2d6a2d" : combo.difficulty === "Medium" ? "#6a4e2d" : "#6a2d2d",
+                            color: combo.difficulty === "Easy" ? "#6eff6e" : combo.difficulty === "Medium" ? "#ffcc66" : "#ff6666",
+                        }}>{combo.difficulty}</span>
+                    )}
+                </div>
+            </div>
+            <ComboInput input={combo.input} controlType={controlType} />
+            <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 11, color: "#444", marginTop: 2, marginBottom: 6 }}>
+                {controlType === "Arcade" && combo.inputNumpad ? combo.inputNumpad : combo.input}
+            </div>
+            <div style={{ fontSize: 12, color: "#888", fontFamily: "'Rajdhani', sans-serif" }}>
+                {combo.damage !== "-" && <>💥 {combo.damage} dmg &nbsp;·&nbsp;</>} {combo.description}
+            </div>
         </div>
-      </div>
-      <ComboInput input={combo.input} controlType={controlType} />
-      <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 11, color: "#444", marginTop: 2, marginBottom: 6 }}>{combo.input}</div>
-      <div style={{ fontSize: 12, color: "#888", fontFamily: "'Rajdhani', sans-serif" }}>
-        {combo.damage !== "-" && <>💥 {combo.damage} dmg &nbsp;·&nbsp;</>} {combo.description}
-      </div>
-    </div>
-  );
+    );
 }
 
 // ─── Game Cover — pure SVG ────────────────────────────────────────────────────
@@ -464,18 +589,26 @@ export default function FightingGuide() {
   const [screen, setScreen] = useState("home");
 
   // Load combos instantly from static table — no API call needed
-  const loadCombos = (game, character, control) => {
-    const raw = (COMBOS_DB[game] && COMBOS_DB[game][character]) || [];
-    // PS uses □△○✕  Xbox maps: □→X  △→Y  ○→B  ✕→A  L1→LB L2→LT R1→RB R2→RT
-    if (control === "Xbox") {
-      const map = {"□":"X","△":"Y","○":"B","✕":"A","L1":"LB","L2":"LT","R1":"RB","R2":"RT"};
-      return raw.map(c => ({
-        ...c,
-        input: c.input.split(/(\s+|,)/).map(t => map[t] || t).join("")
-      }));
-    }
-    return raw;
-  };
+    const loadCombos = (game, character, control) => {
+        const raw = (COMBOS_DB[game] && COMBOS_DB[game][character]) || [];
+        if (control === "Xbox") {
+            const map = {"□":"X","△":"Y","○":"B","✕":"A","L1":"LB","L2":"LT","R1":"RB","R2":"RT"};
+            return raw.map(c => ({
+                ...c,
+                input: c.input.split(/(\s+|,)/).map(t => map[t] || t).join("")
+            }));
+        }
+        // Arcade: keep PS button symbols (rendered as LP/MP/etc in ButtonToken),
+        // but convert arrows to numpad digits in the raw text display
+        if (control === "Arcade") {
+            const dirMap = {"↖":"7","↑":"8","↗":"9","←":"4","→":"6","↙":"1","↓":"2","↘":"3"};
+            return raw.map(c => ({
+                ...c,
+                inputNumpad: c.input.split("").map(ch => dirMap[ch] || ch).join(""),
+            }));
+        }
+        return raw;
+    };
 
 
   const [activeCategory, setActiveCategory] = useState("all");
@@ -508,6 +641,26 @@ export default function FightingGuide() {
       <XboxBumper label="RB" size={20}/><XboxBumper label="RT" size={20}/>
     </div>
   );
+    const ArcadeLegend = () => (
+        <div>
+            <div style={{ display:"flex", gap:4, alignItems:"center", flexWrap:"wrap", marginBottom:6 }}>
+                {/* Dot grids for each button */}
+                {[["□","LP"],["△","RP"],["○","LK"],["✕","RK"],["L1","1+2"],["L2","3+4"],["R1","2+3"],["R2","ALL"]].map(([sym,lbl])=>(
+                    <div key={sym} style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:1 }}>
+                        <ArcadeButton label={sym} size={28}/>
+                        <span style={{ fontSize:9, color:"#555", fontFamily:"monospace" }}>{lbl}</span>
+                    </div>
+                ))}
+            </div>
+            <div style={{ display:"flex", gap:4, alignItems:"center" }}>
+                {["↑","↓","←","→","↗","↘","↙","↖"].map(d=>(
+                    <ArcadeArrow key={d} dir={d} size={22}/>
+                ))}
+                <ArcadeSep/>
+                <span style={{ fontSize:10, color:"#555", fontFamily:"monospace" }}>= следующий</span>
+            </div>
+        </div>
+    );
 
   return (
     <div style={{ minHeight: "100vh", background: "#0a0a0f", fontFamily: "'Rajdhani', sans-serif", color: "#fff", maxWidth: 480, margin: "0 auto" }}>
@@ -536,13 +689,13 @@ export default function FightingGuide() {
           </div>
         </div>
         <div style={{ display: "flex", background: "#111", borderRadius: 8, padding: 3, marginBottom: 16 }}>
-          {["PS", "Xbox"].map(type => (
+          {["PS", "Xbox", "Arcade"].map(type => (
             <button key={type} onClick={() => switchControl(type)} style={{
               flex: 1, padding: "7px 0", borderRadius: 6, border: "none", cursor: "pointer",
               fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 14, letterSpacing: 1,
               background: controlType === type ? "linear-gradient(135deg, #e63b2e, #ff8c00)" : "transparent",
               color: controlType === type ? "#fff" : "#555", transition: "all 0.2s",
-            }}>{type === "PS" ? "PlayStation" : "Xbox"}</button>
+            }}>{type === "PS" ? "PlayStation" : type === "Xbox" ? "Xbox" : "🕹️ Arcade"}</button>
           ))}
         </div>
       </div>
@@ -722,7 +875,7 @@ export default function FightingGuide() {
 
             {/* Button legend */}
             <div style={{ marginBottom: 12, padding: "10px 14px", background: "#111", borderRadius: 10 }}>
-              {controlType === "PS" ? <PSLegend /> : <XboxLegend />}
+                {controlType === "PS" ? <PSLegend /> : controlType === "Xbox" ? <XboxLegend /> : <ArcadeLegend />}
               <div style={{ fontSize: 11, color: "#444", marginTop: 6, fontFamily: "'Share Tech Mono', monospace" }}>, = кансел &nbsp;·&nbsp; + одновременно</div>
             </div>
 
