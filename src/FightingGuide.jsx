@@ -1,5 +1,5 @@
 import { useState } from "react";
-import COMBOS_DB from './combos.json';
+import COMBOS_DB from './combos/index.js';
 import CHAR_DATA from './char_data';
 import FIGHTERS_DB from './fighters_db.json'
 import TEKKEN8_PORTRAITS from './tekken8_portaits.json'
