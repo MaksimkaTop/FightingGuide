@@ -4,6 +4,7 @@ import CHAR_DATA from './char_data';
 import FIGHTERS_DB from './fighters_db.json'
 import TEKKEN8_PORTRAITS from './tekken8_portaits.json'
 import MK1_PORTRAITS from './mk1_portraits.json'
+import SF6_PORTRAITS from './sf6_portraits.json'
 import TEKKEN8_CHAR_DETAILS from './tekken_char_details.json'
 
 // ─── PS SVG Icons ─────────────────────────────────────────────────────────────
@@ -230,7 +231,7 @@ function GameCover({ game }) {
 }
 
 function CharPortrait({ char, game, size = 80 }) {
-  const imgUrl = game === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : game === "Mortal Kombat 1" ? MK1_PORTRAITS[char] : null;
+  const imgUrl = game === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : game === "Mortal Kombat 1" ? MK1_PORTRAITS[char] : game === "Street Fighter 6" ? SF6_PORTRAITS[char] : null;
   const d = CHAR_DATA[char] || { bg: ["#1a1a2e","#333"], icon: "🥷", label: char.slice(0,2).toUpperCase() };
 
   if (imgUrl) {
@@ -304,7 +305,7 @@ function CharPortrait({ char, game, size = 80 }) {
 
 
 function CharacterHeaderCard({ game, char }) {
-  const imgUrl = game === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : game === "Mortal Kombat 1" ? MK1_PORTRAITS[char] : null;
+  const imgUrl = game === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : game === "Mortal Kombat 1" ? MK1_PORTRAITS[char] : game === "Street Fighter 6" ? SF6_PORTRAITS[char] : null;
   const d = CHAR_DATA[char] || { bg: ["#1a1a2e", "#333"], icon: "🥷", label: "" };
   const [c0, c1] = d.bg;
 
@@ -363,8 +364,8 @@ function CharacterHeaderCard({ game, char }) {
           style={{
             width: "100%",
             height: "100%",
-            objectFit: "cover",
-            objectPosition: "top",
+            objectFit: game === "Street Fighter 6" ? "contain" : "cover",
+            objectPosition: game === "Street Fighter 6" ? "center bottom" : "top",
             display: "block"
           }}
         />
@@ -580,7 +581,7 @@ export default function FightingGuide() {
             <div style={{ color: "#666", fontSize: 13, marginBottom: 16, letterSpacing: 1, textTransform: "uppercase" }}>Выбери персонажа</div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               {FIGHTERS_DB[selectedGame].characters.map((char, i) => {
-                const imgUrl = selectedGame === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : selectedGame === "Mortal Kombat 1" ? MK1_PORTRAITS[char] : null;
+                const imgUrl = selectedGame === "Tekken 8" ? TEKKEN8_PORTRAITS[char] : selectedGame === "Mortal Kombat 1" ? MK1_PORTRAITS[char] : selectedGame === "Street Fighter 6" ? SF6_PORTRAITS[char] : null;
                 const d = CHAR_DATA[char] || { bg: ["#1a1a2e","#333"], icon: "🥷", label: char.slice(0,2).toUpperCase() };
                 const [c0, c1] = d.bg;
 
