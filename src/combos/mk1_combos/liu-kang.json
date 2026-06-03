@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Fire Jab",
+    "input": "□ △ □",
+    "damage": "130",
+    "difficulty": "Easy",
+    "description": "Базовая трёхударная строка",
+    "category": "combo"
+  },
+  {
+    "name": "Dragon Fire",
+    "input": "→ △ □, ↓ → □",
+    "damage": "175",
+    "difficulty": "Easy",
+    "description": "F21 кансел в Dragon Fire",
+    "category": "combo"
+  },
+  {
+    "name": "Flying Kick",
+    "input": "○ △ □, ← → △",
+    "damage": "220",
+    "difficulty": "Medium",
+    "description": "Строка в Flying Dragon Kick",
+    "category": "combo"
+  },
+  {
+    "name": "Bicycle Loop",
+    "input": "↓ ← △, □ △, ← → △",
+    "damage": "260",
+    "difficulty": "Medium",
+    "description": "Bicycle Kick, подхват, Flying Kick",
+    "category": "combo"
+  },
+  {
+    "name": "Corner Carry",
+    "input": "→ △ □, ← → △, → △ □, ← → △",
+    "damage": "300",
+    "difficulty": "Hard",
+    "description": "Двойной Flying Kick в угол",
+    "category": "combo"
+  },
+  {
+    "name": "Full BnB",
+    "input": "□ △ □, ↓ ← △, → △ □, ← → △",
+    "damage": "350",
+    "difficulty": "Hard",
+    "description": "Bicycle подхват, F21, Flying Kick финиш",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "Heavenly Light",
+    "input": "↓ → ↓ △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Threads of Ill Will",
+    "input": "↓ ↓ ← ✕",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Dragon's Wrath",
+    "input": "← → △ (держи ↑)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Flying Dragon Kick. Держи ↑"
+  }
+]

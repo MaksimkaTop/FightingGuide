@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Homing Missile",
+    "input": "□ △ , ← → □",
+    "damage": "185",
+    "difficulty": "Easy",
+    "description": "Строка, Missile (BF1)"
+  },
+  {
+    "category": "combo",
+    "name": "Flame Burner",
+    "input": "□ △ , ↓ → ○",
+    "damage": "210",
+    "difficulty": "Medium",
+    "description": "Строка, Flamethrower"
+  },
+  {
+    "category": "combo",
+    "name": "Cyber BnB",
+    "input": "□ △ , ← → R2 , □ △ , ↓ → ○",
+    "damage": "265",
+    "difficulty": "Hard",
+    "description": "Amplified Missile, строка, Flame"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ← → R2 , □ △ , ↓ → ○",
+    "damage": "310",
+    "difficulty": "Hard",
+    "description": "Полный BnB Sektor"
+  },
+  {
+    "category": "brutality",
+    "name": "Heat Seeker",
+    "input": "← → □ (держи →)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Missile. Держи →"
+  },
+  {
+    "category": "fatality",
+    "name": "Robo-Sek",
+    "input": "← → ↓ □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Scarecrow",
+    "input": "↓ ← → △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — средняя дистанция"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Fan Toss Low",
+    "input": "↓ → □",
+    "damage": "110",
+    "difficulty": "Easy",
+    "description": "Низкий бросок веером — зоннинг",
+    "category": "combo"
+  },
+  {
+    "name": "Square Wave",
+    "input": "□ △, ↓ ← △",
+    "damage": "165",
+    "difficulty": "Easy",
+    "description": "Два удара, кансел в Square Wave Punch",
+    "category": "combo"
+  },
+  {
+    "name": "Fan Combo",
+    "input": "→ △, ↓ → □",
+    "damage": "200",
+    "difficulty": "Medium",
+    "description": "F2 кансел в Fan Toss",
+    "category": "combo"
+  },
+  {
+    "name": "Air Fan",
+    "input": "↑ □, ↓ → □, □ △",
+    "damage": "240",
+    "difficulty": "Medium",
+    "description": "Прыжок, Fan, подхват, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Princess Ender",
+    "input": "□ △, ↓ → R △, → △, ↓ ← △",
+    "damage": "285",
+    "difficulty": "Hard",
+    "description": "Amplified Fan Toss, F2, Square Wave",
+    "category": "combo"
+  },
+  {
+    "name": "Royal BnB",
+    "input": "→ △, ↓ → R △, □ △, ↓ ← △, ↓ → □",
+    "damage": "330",
+    "difficulty": "Hard",
+    "description": "Полный угловой маршрут с веерами",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "Split Decision",
+    "input": "← → ↓ □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — близкая дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Gore-Nado",
+    "input": "↓ ← ↓ △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Fan Service",
+    "input": "↓ → □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Fan Toss. Держи □"
+  }
+]

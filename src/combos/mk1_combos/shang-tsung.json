@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Soul Steal",
+    "input": "□ △ , ↓ ← □",
+    "damage": "185",
+    "difficulty": "Easy",
+    "description": "Строка, Flaming Skull"
+  },
+  {
+    "category": "combo",
+    "name": "Morph BnB",
+    "input": "□ △ , ↓ → □",
+    "damage": "210",
+    "difficulty": "Medium",
+    "description": "Строка, Rising Skulls"
+  },
+  {
+    "category": "combo",
+    "name": "Kahn BnB",
+    "input": "□ △ , ↓ ← R2 , □ △ , ↓ → □",
+    "damage": "270",
+    "difficulty": "Hard",
+    "description": "Amplified Skull, строка, Rising"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ↓ ← R2 , □ △ , ↓ → □",
+    "damage": "315",
+    "difficulty": "Hard",
+    "description": "Полный BnB Shang Tsung"
+  },
+  {
+    "category": "brutality",
+    "name": "Soul Sucker",
+    "input": "↓ ← □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Flaming Skull. Держи □"
+  },
+  {
+    "category": "fatality",
+    "name": "Condemned Souls",
+    "input": "↓ → ← □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Soul Drain",
+    "input": "← → ↓ △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — средняя дистанция"
+  }
+]

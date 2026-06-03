@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Sai Stab",
+    "input": "↓ → □",
+    "damage": "100",
+    "difficulty": "Easy",
+    "description": "Бросок сай — базовый зоннинг",
+    "category": "combo"
+  },
+  {
+    "name": "Roll Into",
+    "input": "← → △, □ △",
+    "damage": "160",
+    "difficulty": "Easy",
+    "description": "Ролл, подхват, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Teleport Kick",
+    "input": "↓ ↑ △, □ △ △",
+    "damage": "205",
+    "difficulty": "Medium",
+    "description": "Телепорт-удар ногой, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Sai Loop",
+    "input": "□ △, ↓ → □, □ △, ↓ → □",
+    "damage": "250",
+    "difficulty": "Medium",
+    "description": "Двойной Sai Toss с подхватами",
+    "category": "combo"
+  },
+  {
+    "name": "Feral Ender",
+    "input": "← → △, □ △, ↓ ↑ △, □ △ △",
+    "damage": "290",
+    "difficulty": "Hard",
+    "description": "Ролл, строка, телепорт-продолжение",
+    "category": "combo"
+  },
+  {
+    "name": "Full BnB",
+    "input": "□ △, ↓ → R △, ← → △, □ △, ↓ ↑ △",
+    "damage": "340",
+    "difficulty": "Hard",
+    "description": "Amplified Sai, Ролл, телепорт-финиш",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "Four Piece Kombo",
+    "input": "→ ← ↓ ✕",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — близкая дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Bloody Mess",
+    "input": "↓ → ↓ ○",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Sai So Good",
+    "input": "↓ → □ (держи ↑)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Sai Toss. Держи ↑"
+  }
+]

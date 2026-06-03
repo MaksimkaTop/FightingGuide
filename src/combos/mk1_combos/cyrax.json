@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Net Trap",
+    "input": "□ △ , ← → □",
+    "damage": "185",
+    "difficulty": "Easy",
+    "description": "Строка, Net (BF1) — захват снаряд"
+  },
+  {
+    "category": "combo",
+    "name": "Bomb Drop",
+    "input": "□ △ , ↓ ← △",
+    "damage": "210",
+    "difficulty": "Medium",
+    "description": "Строка, Remote Bomb"
+  },
+  {
+    "category": "combo",
+    "name": "Cyber BnB",
+    "input": "□ △ , ← → R2 , □ △ , ↓ ← △",
+    "damage": "265",
+    "difficulty": "Hard",
+    "description": "Amplified Net, строка, Bomb"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ← → R2 , □ △ , ↓ ← △",
+    "damage": "310",
+    "difficulty": "Hard",
+    "description": "Полный BnB Cyrax"
+  },
+  {
+    "category": "brutality",
+    "name": "Net Works",
+    "input": "← → □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Net. Держи □"
+  },
+  {
+    "category": "fatality",
+    "name": "Atomic Bomb",
+    "input": "↓ → ← △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Self Destruct",
+    "input": "← ↓ → □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — средняя дистанция"
+  }
+]

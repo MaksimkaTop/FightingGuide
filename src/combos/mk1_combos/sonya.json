@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Leg Grab",
+    "input": "↓ ← + □ ○",
+    "damage": "130",
+    "difficulty": "Easy",
+    "description": "Захват ногами — базовый бросок",
+    "category": "combo"
+  },
+  {
+    "name": "Ring Toss",
+    "input": "↓ ← □, □ △",
+    "damage": "165",
+    "difficulty": "Easy",
+    "description": "Ring Toss, подхват, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Kartwheel",
+    "input": "↓ → △, □ △ □",
+    "damage": "210",
+    "difficulty": "Medium",
+    "description": "Картвил, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Drone Strike",
+    "input": "↓ ← △, □ △, ↓ ← □",
+    "damage": "250",
+    "difficulty": "Medium",
+    "description": "Drone вызов, строка, Ring Toss финиш",
+    "category": "combo"
+  },
+  {
+    "name": "Military Precision",
+    "input": "□ △, ↓ → R △, ↓ → △, □ △ □",
+    "damage": "290",
+    "difficulty": "Hard",
+    "description": "Amplified Ring Toss, Kartwheel, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Full BnB",
+    "input": "→ △ □, ↓ ← R △, ↓ → △, □ △ □, ↓ ← □",
+    "damage": "340",
+    "difficulty": "Hard",
+    "description": "F21, Amplified Drone, Kartwheel, Ring Toss",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "To The Point",
+    "input": "↓ ← → ○",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Supply Drop",
+    "input": "← ↓ → △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Ring Out",
+    "input": "↓ ← □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Ring Toss. Держи □"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Lightning Jab",
+    "input": "□ △ □",
+    "damage": "120",
+    "difficulty": "Easy",
+    "description": "Базовая трёхударная строка",
+    "category": "combo"
+  },
+  {
+    "name": "Thunder Stun",
+    "input": "↓ ← □, □ △",
+    "damage": "165",
+    "difficulty": "Easy",
+    "description": "Thunder Bubble, подхват",
+    "category": "combo"
+  },
+  {
+    "name": "Teleport Slam",
+    "input": "↓ ↑ □, □ △ □",
+    "damage": "215",
+    "difficulty": "Medium",
+    "description": "Телепорт-слэм, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Electric Slide",
+    "input": "← → △, □ △, ↓ ← □",
+    "damage": "255",
+    "difficulty": "Medium",
+    "description": "Slide, строка, Thunder Bubble финиш",
+    "category": "combo"
+  },
+  {
+    "name": "Storm Cell",
+    "input": "□ △, ↓ ← R △, ← → △, □ △ □",
+    "damage": "295",
+    "difficulty": "Hard",
+    "description": "Amplified Thunder, Slide, финишная строка",
+    "category": "combo"
+  },
+  {
+    "name": "Full BnB",
+    "input": "↓ ↑ □, □ △ □, ↓ ← R △, ← → △, □ △",
+    "damage": "345",
+    "difficulty": "Hard",
+    "description": "Телепорт, строка, Amplified Bubble, Slide",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "Spin Cycle",
+    "input": "← → ↓ □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Axe-ident",
+    "input": "↓ → ← □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Short Circuit",
+    "input": "↓ ← □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Thunder Bubble. Держи □"
+  }
+]

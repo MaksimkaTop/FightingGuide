@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Showcase Jabs",
+    "input": "□ △ □",
+    "damage": "115",
+    "difficulty": "Easy",
+    "description": "Быстрая трёхударная строка",
+    "category": "combo"
+  },
+  {
+    "name": "Nut Punch",
+    "input": "↓ ← □",
+    "damage": "150",
+    "difficulty": "Easy",
+    "description": "Низкий удар в пах — стандартный пандж",
+    "category": "combo"
+  },
+  {
+    "name": "Shadow Kick",
+    "input": "← → △, □ △",
+    "damage": "200",
+    "difficulty": "Medium",
+    "description": "Shadow Kick, подхват, строка",
+    "category": "combo"
+  },
+  {
+    "name": "Forceball Combo",
+    "input": "↓ → □, → △ □, ← → △",
+    "damage": "245",
+    "difficulty": "Medium",
+    "description": "Forceball, F21, Shadow Kick",
+    "category": "combo"
+  },
+  {
+    "name": "Star Power",
+    "input": "□ △, ↓ → R △, → △ □, ← → △",
+    "damage": "285",
+    "difficulty": "Hard",
+    "description": "Amplified Forceball, F21, Shadow Kick",
+    "category": "combo"
+  },
+  {
+    "name": "Hollywood BnB",
+    "input": "→ △ □, ↓ → R △, → △ □, ← → △, ↓ ← □",
+    "damage": "335",
+    "difficulty": "Hard",
+    "description": "Полный маршрут с Amplified Forceball и финишем",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "Hollywood Walk of Pain",
+    "input": "↓ ← → □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Sand Storm",
+    "input": "→ ↓ ↓ ✕",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Nutcracker",
+    "input": "↓ ← □ (держи ↓)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Nut Punch. Держи ↓"
+  }
+]

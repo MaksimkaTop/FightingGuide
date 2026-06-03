@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Tele-Slam",
+    "input": "□ △ , ↓ ↑ △",
+    "damage": "190",
+    "difficulty": "Easy",
+    "description": "Строка, Tele-Slam (DU2)"
+  },
+  {
+    "category": "combo",
+    "name": "Telekinetic Slam",
+    "input": "□ △ , ← → □",
+    "damage": "215",
+    "difficulty": "Medium",
+    "description": "Строка, Force Push"
+  },
+  {
+    "category": "combo",
+    "name": "Ermac BnB",
+    "input": "□ △ , ↓ ↑ R2 , □ △ , ← → □",
+    "damage": "270",
+    "difficulty": "Hard",
+    "description": "Amplified Slam, строка, Push"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ↓ ↑ R2 , □ △ , ← → □",
+    "damage": "315",
+    "difficulty": "Hard",
+    "description": "Полный BnB Ermac"
+  },
+  {
+    "category": "brutality",
+    "name": "Many Souls",
+    "input": "↓ ↑ △ (держи △)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Tele-Slam. Держи △"
+  },
+  {
+    "category": "fatality",
+    "name": "Inner Workings",
+    "input": "← → ↓ □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Ermacicide",
+    "input": "↓ ← → ○",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — средняя дистанция"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Blade Swipe",
+    "input": "□ △ , ← □",
+    "damage": "180",
+    "difficulty": "Easy",
+    "description": "Строка, кансел в Chop Chop (B1)"
+  },
+  {
+    "category": "combo",
+    "name": "Tarkatan Rush",
+    "input": "□ △ , ← → □",
+    "damage": "215",
+    "difficulty": "Medium",
+    "description": "Строка, Baraka Charge"
+  },
+  {
+    "category": "combo",
+    "name": "Blade BnB",
+    "input": "□ △ , ← R2 , □ △ , ← → □",
+    "damage": "270",
+    "difficulty": "Hard",
+    "description": "Amplified Chop Chop, строка, Charge"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ← R2 , □ △ , ← → □",
+    "damage": "320",
+    "difficulty": "Hard",
+    "description": "Полный BnB Baraka"
+  },
+  {
+    "category": "brutality",
+    "name": "Blade Tickles",
+    "input": "← □ (держи ←)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Chop Chop. Держи ←"
+  },
+  {
+    "category": "fatality",
+    "name": "Plate Full of Pain",
+    "input": "↓ ← → □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Face Platter",
+    "input": "← ↓ → ○",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — близкая дистанция"
+  }
+]

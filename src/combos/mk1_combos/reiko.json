@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Shuriken Rush",
+    "input": "□ △ , ↓ → □",
+    "damage": "185",
+    "difficulty": "Easy",
+    "description": "Строка, Shuriken Toss"
+  },
+  {
+    "category": "combo",
+    "name": "Warlord Charge",
+    "input": "□ △ , ← → △",
+    "damage": "220",
+    "difficulty": "Medium",
+    "description": "Строка, General's Charges"
+  },
+  {
+    "category": "combo",
+    "name": "Star BnB",
+    "input": "□ △ , ↓ → R2 , □ △ , ← → △",
+    "damage": "270",
+    "difficulty": "Hard",
+    "description": "Amplified Shuriken, строка, Charge"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ↓ → R2 , □ △ , ← → △ , ↓ → □",
+    "damage": "320",
+    "difficulty": "Hard",
+    "description": "Полный BnB Reiko"
+  },
+  {
+    "category": "brutality",
+    "name": "Pinned",
+    "input": "↓ → □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Shuriken. Держи □"
+  },
+  {
+    "category": "fatality",
+    "name": "Kahn's Brand",
+    "input": "→ ↓ ← △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Army of Darkness",
+    "input": "← ↓ → □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — средняя дистанция"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Ice Jab",
+    "input": "□ □ △",
+    "damage": "120",
+    "difficulty": "Easy",
+    "description": "Базовая строка — два джеба и хук",
+    "category": "combo"
+  },
+  {
+    "name": "Freeze Punish",
+    "input": "↓ → □, □ △",
+    "damage": "170",
+    "difficulty": "Easy",
+    "description": "Ice Ball, заморозка, два удара",
+    "category": "combo"
+  },
+  {
+    "name": "Slide Combo",
+    "input": "△ □, ← → △",
+    "damage": "200",
+    "difficulty": "Medium",
+    "description": "Кансел в Cold Shoulder после строки",
+    "category": "combo"
+  },
+  {
+    "name": "Clone Setup",
+    "input": "↓ ← □, → ○ △",
+    "damage": "230",
+    "difficulty": "Medium",
+    "description": "Ice Klone, принудить прыжок, F32",
+    "category": "combo"
+  },
+  {
+    "name": "Corner Freeze",
+    "input": "□ □, ↓ → □, □ □, ← → △",
+    "damage": "280",
+    "difficulty": "Hard",
+    "description": "Угловой маршрут с двойным Ice Ball",
+    "category": "combo"
+  },
+  {
+    "name": "Full BnB",
+    "input": "↓ → □, □ △ □, ← → △, ← → △",
+    "damage": "330",
+    "difficulty": "Hard",
+    "description": "Заморозка, строка, двойной Cold Shoulder",
+    "category": "combo"
+  },
+  {
+    "category": "fatality",
+    "name": "Hairline Fracture",
+    "input": "→ ↓ ↓ △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — любая дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "Ice-Cutioner",
+    "input": "→ ← ↓ ○",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 (lvl 14) — средняя дистанция"
+  },
+  {
+    "category": "brutality",
+    "name": "Kold Fusion",
+    "input": "↓ → □ (держи →)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Ice Ball. Держи → во время попадания"
+  },
+  {
+    "category": "brutality",
+    "name": "Spine Tingler",
+    "input": "← → △ (держи △)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Cold Shoulder. Держи △ во время попадания"
+  }
+]

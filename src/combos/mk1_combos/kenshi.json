@@ -1,0 +1,58 @@
+[
+  {
+    "category": "combo",
+    "name": "Sento Slash",
+    "input": "□ △ , ↓ ← □",
+    "damage": "195",
+    "difficulty": "Easy",
+    "description": "Строка, кансел в Sento Slice (DB1)"
+  },
+  {
+    "category": "combo",
+    "name": "Tele-Flurry",
+    "input": "□ △ , ↓ ↑ △",
+    "damage": "230",
+    "difficulty": "Medium",
+    "description": "F21 в Tele-Flurry"
+  },
+  {
+    "category": "combo",
+    "name": "Possessed BnB",
+    "input": "□ △ , ↓ ← R2 , ↓ ↑ △",
+    "damage": "285",
+    "difficulty": "Hard",
+    "description": "Amplified Sento, Tele-Flurry финиш"
+  },
+  {
+    "category": "combo",
+    "name": "Full BnB",
+    "input": "↓ □ , □ △ , ↓ ← R2 , ↓ ↑ △ , □ △",
+    "damage": "330",
+    "difficulty": "Hard",
+    "description": "Полный BnB маршрут Kenshi"
+  },
+  {
+    "category": "brutality",
+    "name": "Slice n' Dice",
+    "input": "↓ ← □ (держи □)",
+    "damage": "-",
+    "difficulty": "Medium",
+    "description": "Финальный удар — Sento Slice. Держи □"
+  },
+  {
+    "category": "fatality",
+    "name": "Tele-Copter",
+    "input": "↓ → ← □",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 1 — средняя дистанция"
+  },
+  {
+    "category": "fatality",
+    "name": "My Blades",
+    "input": "← → ↓ △",
+    "damage": "-",
+    "difficulty": "Easy",
+    "description": "Фаталити 2 — средняя дистанция"
+  }
+]
