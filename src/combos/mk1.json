@@ -25,5 +25,6 @@
   "Sektor": "./mk1_combos/sektor.json",
   "Omni-Man": "./mk1_combos/omni-man.json",
   "Homelander": "./mk1_combos/homelander.json",
-  "Peacemaker": "./mk1_combos/peacemaker.json"
+  "Peacemaker": "./mk1_combos/peacemaker.json",
+  "Ashrah": "./mk1_combos/ashrah.json"
 }

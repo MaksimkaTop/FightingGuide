@@ -249,7 +249,7 @@
     "recovery": "38",
     "block_advantage": "-23",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Burning Fist",
@@ -261,7 +261,7 @@
     "recovery": "34",
     "block_advantage": "-25",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Inner Flame",
@@ -273,7 +273,7 @@
     "recovery": "32",
     "block_advantage": "-21",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Get Over There",
@@ -285,7 +285,7 @@
     "recovery": "36",
     "block_advantage": "-25",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Flipping Out",
@@ -297,7 +297,7 @@
     "recovery": "43",
     "block_advantage": "-33",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Swinging Kyo",
@@ -309,7 +309,7 @@
     "recovery": "36",
     "block_advantage": "-24",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Krushing Kunai",
@@ -321,7 +321,7 @@
     "recovery": "32",
     "block_advantage": "-20",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Burning Spear",
@@ -333,7 +333,7 @@
     "recovery": "38",
     "block_advantage": "-23",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Demonic Slam",
@@ -345,7 +345,7 @@
     "recovery": "32",
     "block_advantage": "-20",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Deadly Sting",
@@ -357,7 +357,7 @@
     "recovery": "35",
     "block_advantage": "-23",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Tactical Tabi",
@@ -369,7 +369,7 @@
     "recovery": "38",
     "block_advantage": "-23",
     "description": "",
-    "category": "aerial attacks"
+    "category": "jump"
   },
   {
     "name": "Shove",
@@ -852,3 +852,4 @@
     "category": "combo"
   }
 ]
+

@@ -293,7 +293,7 @@ function ComboCard({ combo, controlType, index }) {
         }}>
             {/* Left accent bar — colored by category */}
             {(() => {
-                const catCol = { normal:"#94a3b8,#cbd5e1", "aerial attacks":"#3b82f6,#60a5fa", throw:"#f97316,#fb923c", special:"#8b5cf6,#a78bfa", combo:"#e63b2e,#ff8c00", fatal_blow:"#eab308,#fbbf24", brutality:"#9333ea,#c026d3", fatality:"#dc2626,#ff0000", super:"#f59e0b,#fbbf24", rage:"#ef4444,#f97316", overdrive:"#06b6d4,#0ea5e9" };
+                const catCol = { normal:"#94a3b8,#cbd5e1", jump:"#3b82f6,#60a5fa", throw:"#f97316,#fb923c", special:"#8b5cf6,#a78bfa", combo:"#e63b2e,#ff8c00", fatal_blow:"#eab308,#fbbf24", brutality:"#9333ea,#c026d3", fatality:"#dc2626,#ff0000", super:"#f59e0b,#fbbf24", rage:"#ef4444,#f97316", overdrive:"#06b6d4,#0ea5e9" };
                 const grad = catCol[combo.category] || "e63b2e,#ff8c00";
                 return <div style={{ position: "absolute", top: 0, left: 0, width: 3, height: "100%", background: `linear-gradient(180deg, #${grad})` }} />;
             })()}
@@ -304,7 +304,7 @@ function ComboCard({ combo, controlType, index }) {
                 <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
                     {/* Category badge */}
                     {(() => {
-                        const cfg = { normal:["Normal","#94a3b8"], "aerial attacks":["Aerial Attacks","#3b82f6"], throw:["Throw","#f97316"], special:["Special","#8b5cf6"], combo:["Combo","#e63b2e"], fatal_blow:["Fatal Blow","#eab308"], brutality:["Brutality","#9333ea"], fatality:["Fatality","#dc2626"], super:["Super","#f59e0b"], rage:["Rage","#ef4444"], overdrive:["OD","#06b6d4"], taunt:["Taunt","#22d3ee"], breaker:["Breaker","#fb7185"] };
+                        const cfg = { normal:["Normal","#94a3b8"], jump:["Jump","#3b82f6"], throw:["Throw","#f97316"], special:["Special","#8b5cf6"], combo:["Combo","#e63b2e"], fatal_blow:["Fatal Blow","#eab308"], brutality:["Brutality","#9333ea"], fatality:["Fatality","#dc2626"], super:["Super","#f59e0b"], rage:["Rage","#ef4444"], overdrive:["OD","#06b6d4"], taunt:["Taunt","#22d3ee"], breaker:["Breaker","#fb7185"] };
                         const [label, col] = cfg[combo.category] || ["?","#666"];
                         return <span style={{ fontSize: 10, fontFamily:"'Rajdhani',sans-serif", fontWeight:700, padding:"2px 7px", borderRadius:20, background: col+"22", color: col, border:`1px solid ${col}44` }}>{label}</span>;
                     })()}
@@ -615,7 +615,7 @@ export default function FightingGuide() {
 
   // Categories per game
   const GAME_CATS = {
-    "Mortal Kombat 1":     [["all","All"],["normal","Normal"],["aerial attacks","Aerial Attacks"],["throw","Throws"],["special","Special"],["combo","Combo"],["fatal_blow","Fatal Blow"],["brutality","Brutality"],["fatality","Fatality"]],
+    "Mortal Kombat 1":     [["all","All"],["normal","Normal"],["jump","Jump"],["throw","Throws"],["special","Special"],["combo","Combo"],["fatal_blow","Fatal Blow"],["brutality","Brutality"],["fatality","Fatality"]],
     "Street Fighter 6":    [["all","Все"],["combo","Комбо"],["super","Супер-арты"]],
     "Tekken 8":            [["all","Все"],["combo","Комбо"],["rage","Rage Art"]],
     "Guilty Gear Strive":  [["all","Все"],["combo","Комбо"],["overdrive","Overdrive"]],
@@ -884,7 +884,7 @@ export default function FightingGuide() {
               <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap" }}>
                 {GAME_CATS[selectedGame].map(([key, label]) => {
                   const isActive = activeCategory === key;
-                  const catColors = { normal: "#94a3b8", "aerial attacks": "#3b82f6", throw: "#f97316", special: "#8b5cf6", combo: "#e63b2e", fatal_blow: "#eab308", brutality: "#9333ea", fatality: "#dc2626", super: "#f59e0b", rage: "#ef4444", overdrive: "#06b6d4", taunt: "#22d3ee", breaker: "#fb7185" };
+                  const catColors = { normal: "#94a3b8", jump: "#3b82f6", throw: "#f97316", special: "#8b5cf6", combo: "#e63b2e", fatal_blow: "#eab308", brutality: "#9333ea", fatality: "#dc2626", super: "#f59e0b", rage: "#ef4444", overdrive: "#06b6d4", taunt: "#22d3ee", breaker: "#fb7185" };
                   const col = catColors[key] || "#e63b2e";
                   return (
                     <button key={key} onClick={() => setActiveCategory(key)} style={{
