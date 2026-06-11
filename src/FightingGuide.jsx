@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import COMBOS_DB from './combos/index.js';
 import CHAR_DATA from './char_data';
 import FIGHTERS_DB from './fighters_db.json'
@@ -587,6 +587,7 @@ export default function FightingGuide() {
   const [controlType, setControlType] = useState("PS");
   const [combos, setCombos] = useState([]);
   const [screen, setScreen] = useState("home");
+  const [scrollPosition, setScrollPosition] = useState(0);
 
   // Load combos instantly from static table — no API call needed
     const loadCombos = (game, character, control) => {
@@ -624,8 +625,24 @@ export default function FightingGuide() {
   };
 
   const selectGame = (game) => { setSelectedGame(game); setSelectedChar(null); setCombos([]); setActiveCategory("all"); setScreen("chars"); };
-  const selectChar = (char) => { setSelectedChar(char); setCombos(loadCombos(selectedGame, char, controlType)); setActiveCategory("all"); setScreen("combos"); };
+  const selectChar = (char) => {
+    setScrollPosition(window.scrollY);
+    setSelectedChar(char);
+    setCombos(loadCombos(selectedGame, char, controlType));
+    setActiveCategory("all");
+    setScreen("combos");
+  };
   const switchControl = (type) => { setControlType(type); if (selectedChar) setCombos(loadCombos(selectedGame, selectedChar, type)); };
+
+  useEffect(() => {
+    if (screen === "combos") {
+      window.scrollTo(0, 0);
+    } else if (screen === "chars" && scrollPosition > 0) {
+      window.scrollTo(0, scrollPosition);
+    } else if (screen === "home") {
+      window.scrollTo(0, 0);
+    }
+  }, [screen, scrollPosition]);
 
   const PSLegend = () => (
     <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
@@ -676,7 +693,14 @@ export default function FightingGuide() {
       <div style={{ background: "linear-gradient(180deg, #0a0a0f 0%, transparent 100%)", padding: "20px 20px 0", position: "sticky", top: 0, zIndex: 10, backdropFilter: "blur(10px)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
           {screen !== "home" && (
-            <button onClick={() => setScreen(screen === "combos" ? "chars" : "home")}
+            <button onClick={() => {
+              if (screen === "combos") {
+                setScreen("chars");
+              } else {
+                setScrollPosition(0);
+                setScreen("home");
+              }
+            }}
               style={{ background: "none", border: "none", color: "#e63b2e", fontSize: 22, cursor: "pointer", padding: "0 4px 0 0" }}>←</button>
           )}
           <div>
