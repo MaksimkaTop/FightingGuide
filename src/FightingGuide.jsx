@@ -6,6 +6,7 @@ import TEKKEN8_PORTRAITS from './tekken8_portaits.json'
 import MK1_PORTRAITS from './mk1_portraits.json'
 import SF6_PORTRAITS from './sf6_portraits.json'
 import TEKKEN8_CHAR_DETAILS from './tekken_char_details.json'
+import MK1_DRAGON from './de-dragon.webp'
 
 // ─── PS SVG Icons ─────────────────────────────────────────────────────────────
 function PSSquare({ size = 22 }) {
@@ -334,6 +335,16 @@ function GameCover({ game }) {
   const info = FIGHTERS_DB[game];
   const [c0, c1, c2] = info.coverGrad;
   const id = "gc_" + game.replace(/\s/g,"_");
+  
+  // Special case for Mortal Kombat 1 - use image
+  if (game === "Mortal Kombat 1") {
+    return (
+      <div style={{ width: 70, height: 70, borderRadius: 8, overflow: "hidden", flexShrink: 0, display: "block" }}>
+        <img src={MK1_DRAGON} alt="MK1" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} />
+      </div>
+    );
+  }
+  
   return (
     <svg width="60" height="80" viewBox="0 0 60 80" style={{ borderRadius: 8, flexShrink: 0, display: "block" }}>
       <defs>
