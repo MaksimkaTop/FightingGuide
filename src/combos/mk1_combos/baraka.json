@@ -404,8 +404,32 @@
     "active": "2",
     "recovery": "33",
     "block_advantage": "-",
-    "description": "-Costs 3 bars of Super Meter\n\n-Kameo must be available",
+    "description": "",
     "category": "throw"
+  },
+  {
+    "name": "Kombo Breaker",
+    "input": "→ + R2",
+    "damage": "-",
+    "type": "-",
+    "startup": "-",
+    "active": "-",
+    "recovery": "-",
+    "block_advantage": "-",
+    "description": "-Costs 3 bars of Super Meter\n\n-Kameo must be available",
+    "category": "breaker"
+  },
+  {
+    "name": "Taunts",
+    "input": "↓ ↓ ↓ ↓",
+    "damage": "-",
+    "type": "-",
+    "startup": "-",
+    "active": "-",
+    "recovery": "-",
+    "block_advantage": "-",
+    "description": "",
+    "category": "taunt"
   },
   {
     "name": "Bleeding Blade",
@@ -600,42 +624,6 @@
     "category": "fatal_blow"
   },
   {
-    "name": "The Klassic",
-    "input": "↓ + △",
-    "damage": "-",
-    "type": "High",
-    "startup": "-",
-    "active": "-",
-    "recovery": "-",
-    "block_advantage": "-",
-    "description": "-Hold 2 During Hit\n\n-Final Hit Must Be From Down + 2",
-    "category": "brutality"
-  },
-  {
-    "name": "Taunts",
-    "input": "↓ ↓ ↓ ↓",
-    "damage": "-",
-    "type": "-",
-    "startup": "-",
-    "active": "-",
-    "recovery": "-",
-    "block_advantage": "-",
-    "description": "",
-    "category": "taunt"
-  },
-  {
-    "name": "Kombo Breaker",
-    "input": "→ + R2",
-    "damage": "-",
-    "type": "-",
-    "startup": "-",
-    "active": "-",
-    "recovery": "-",
-    "block_advantage": "-",
-    "description": "-Costs 3 bars of Super Meter\n\n-Kameo must be available",
-    "category": "breaker"
-  },
-  {
     "name": "(Close) Split Decision",
     "input": "← → ↓ , □",
     "damage": "-",
@@ -670,6 +658,18 @@
     "block_advantage": "-",
     "description": "",
     "category": "fatality"
+  },
+  {
+    "name": "The Klassic",
+    "input": "↓ + △",
+    "damage": "-",
+    "type": "High",
+    "startup": "-",
+    "active": "-",
+    "recovery": "-",
+    "block_advantage": "-",
+    "description": "-Hold 2 During Hit\n\n-Final Hit Must Be From Down + 2",
+    "category": "brutality"
   },
   {
     "name": "Nom Nom",
@@ -805,7 +805,7 @@
   },
   {
     "name": "Kombo 7",
-    "input": "← + □ > ↓ → △ + R2 > ← + ✕ , □ > ○ > ↓ ← □",
+    "input": "← + □ > ↓",
     "damage": "-",
     "type": "-",
     "startup": "-",
