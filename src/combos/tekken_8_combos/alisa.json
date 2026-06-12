@@ -1,7 +1,7 @@
 [
   {
     "name": "Heat activation / Heat Dash can be activated / Few openings",
-    "input": "LP+RP",
+    "input": "LP+RP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -13,7 +13,7 @@
   },
   {
     "name": "Combo starter / Can move first on block",
-    "input": "LP+RP → (Hold)",
+    "input": "During Heat LP+RP → (Hold)",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -25,7 +25,7 @@
   },
   {
     "name": "Recommended combo",
-    "input": "LP+RP → (Hold) ← RP LK → RK LP RK",
+    "input": "During Heat LP+RP → (Hold) > ← RP LK > → RK LP RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -37,7 +37,7 @@
   },
   {
     "name": "Effective on opponents using an attack after blocking",
-    "input": "RP+LK → LK → LP",
+    "input": "During Heat RP+LK → LK (Block) > during Dual Boot → LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -49,7 +49,7 @@
   },
   {
     "name": "Effective on opponents using Standing Block",
-    "input": "RP+LK → LK → RP RP",
+    "input": "During Heat RP+LK → LK (Block) > during Dual Boot → RP RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -61,7 +61,7 @@
   },
   {
     "name": "Heat activation / Effective on crouching opponent after a hit / Heat Dash can be activated",
-    "input": "LK RP → RP LP RP",
+    "input": "LK RP (Hit) > during Destructive Form → RP LP RP [[ICON:heat-engager]] [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Heat Engager, Homing",
     "startup": "-",
@@ -73,7 +73,7 @@
   },
   {
     "name": "Heat activation / Effective on an opponent using Standing Block after a hit",
-    "input": "LK RP ↓ RP",
+    "input": "LK RP (Hit) > during Destructive Form ↓ RP [[ICON:heat-engager]] [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Heat Engager, Homing",
     "startup": "-",
@@ -85,7 +85,7 @@
   },
   {
     "name": "Quick attack / Heavy chip damage on block / Can move first on block",
-    "input": "→ LP",
+    "input": "During Heat and Destructive Form → LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -97,7 +97,7 @@
   },
   {
     "name": "Can approach from a distance / Can move first on block / Can shift to Destructive Form",
-    "input": "→ LP+RK LP",
+    "input": "During Heat → LP+RK > during Dual Boot LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -121,7 +121,7 @@
   },
   {
     "name": "Recommended combo",
-    "input": "↘ RP ← RP LK → RK LP RK",
+    "input": "↘ RP > ← RP LK > → RK LP RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -145,7 +145,7 @@
   },
   {
     "name": "Recommended combo",
-    "input": "↗ RK RK ← LP LP+RP ↗ LK RP",
+    "input": "↗ RK RK > ← LP LP+RP > ↗ LK RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -169,7 +169,7 @@
   },
   {
     "name": "Effective on opponents using Standing Block / Effective on opponents using sidestep / Recommended combo",
-    "input": "↓ LK+RK → → (Hold) RP LK",
+    "input": "↓ LK+RK > → → (Hold) RP LK [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -193,7 +193,7 @@
   },
   {
     "name": "Effective on opponents using a high or mid attack",
-    "input": "↖ RP",
+    "input": "↖ RP [[ICON:power-crush]]",
     "damage": "-",
     "type": "Power Crush",
     "startup": "-",
@@ -205,7 +205,7 @@
   },
   {
     "name": "Effective on opponents using sidestep",
-    "input": "RK",
+    "input": "RK [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -217,7 +217,7 @@
   },
   {
     "name": "Heat Burst",
-    "input": "RP+LK",
+    "input": "When Heat activation available RP+LK [[ICON:power-crush]]",
     "damage": "-",
     "type": "Power Crush",
     "startup": "-",
@@ -229,7 +229,7 @@
   },
   {
     "name": "Quick Trim",
-    "input": "LK RP",
+    "input": "LK RP [[ICON:heat-engager]] [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Heat Engager, Homing",
     "startup": "-",
@@ -241,7 +241,7 @@
   },
   {
     "name": "Uninstall",
-    "input": "LP+RP",
+    "input": "LP+RP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -253,7 +253,7 @@
   },
   {
     "name": "Dual Session",
-    "input": "→ RP LP",
+    "input": "→ RP LP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -265,7 +265,7 @@
   },
   {
     "name": "Image Cutter",
-    "input": "↗ RP",
+    "input": "↗ RP [[ICON:heat-engager]] [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Heat Engager, Homing",
     "startup": "-",
@@ -277,7 +277,7 @@
   },
   {
     "name": "Gigahertz Storm",
-    "input": "↓ LP+RP → RP LP RP",
+    "input": "During Destructive Form ( ↓ LP+RP ,etc. ) → RP LP RP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -289,7 +289,7 @@
   },
   {
     "name": "Emergency Dual Boot",
-    "input": "→ LP+RK",
+    "input": "During Heat → LP+RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -301,7 +301,7 @@
   },
   {
     "name": "Emergency Destructive Form",
-    "input": "↓ LP+RP",
+    "input": "During Heat ↓ LP+RP [[ICON:power-crush]]",
     "damage": "-",
     "type": "Power Crush",
     "startup": "-",
@@ -313,7 +313,7 @@
   },
   {
     "name": "Quick-fix Protocol",
-    "input": "RP+LK",
+    "input": "During Heat RP+LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -325,7 +325,7 @@
   },
   {
     "name": "Radiant Pegasus Bomb",
-    "input": "↘ LP+RP",
+    "input": "During Rage ↘ LP+RP [[ICON:gauge-diminisher]]",
     "damage": "-",
     "type": "Gauge Diminisher",
     "startup": "-",
@@ -361,7 +361,7 @@
   },
   {
     "name": "Liftoff Combo",
-    "input": "LP RP RP",
+    "input": "LP RP RP [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -385,7 +385,7 @@
   },
   {
     "name": "Troubleshooting",
-    "input": "RP RP",
+    "input": "RP on hit or block RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -421,7 +421,7 @@
   },
   {
     "name": "Quick Trim",
-    "input": "LK RP",
+    "input": "LK RP [[ICON:heat-engager]] [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Heat Engager, Homing",
     "startup": "-",
@@ -445,7 +445,7 @@
   },
   {
     "name": "Accelerator",
-    "input": "RK",
+    "input": "RK [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -457,7 +457,7 @@
   },
   {
     "name": "Uninstall",
-    "input": "LP+RP",
+    "input": "LP+RP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -469,7 +469,7 @@
   },
   {
     "name": "Dual Session",
-    "input": "→ RP LP",
+    "input": "→ RP LP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -517,7 +517,7 @@
   },
   {
     "name": "Logic Bomb",
-    "input": "→ RK LP RK",
+    "input": "→ RK LP RK [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -649,7 +649,7 @@
   },
   {
     "name": "Harpoon Sweep",
-    "input": "↓ LK+RK",
+    "input": "↓ LK+RK [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -709,7 +709,7 @@
   },
   {
     "name": "Gadget Found",
-    "input": "← LP LP+RP",
+    "input": "← LP LP+RP [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -733,7 +733,7 @@
   },
   {
     "name": "Trance Generator",
-    "input": "← RP LK",
+    "input": "← RP LK [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -757,7 +757,7 @@
   },
   {
     "name": "Spinning Top",
-    "input": "← LK",
+    "input": "← LK [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -781,7 +781,7 @@
   },
   {
     "name": "Double Override",
-    "input": "← RK RK",
+    "input": "← RK RK [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -793,7 +793,7 @@
   },
   {
     "name": "Transmission",
-    "input": "← LP+RP",
+    "input": "← LP+RP [[ICON:power-crush]]",
     "damage": "-",
     "type": "Power Crush",
     "startup": "-",
@@ -805,7 +805,7 @@
   },
   {
     "name": "Dynamic Range",
-    "input": "← LK+RK LK+RK",
+    "input": "← LK+RK LK+RK [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -829,7 +829,7 @@
   },
   {
     "name": "Overload",
-    "input": "↖ RP",
+    "input": "↖ RP [[ICON:power-crush]]",
     "damage": "-",
     "type": "Power Crush",
     "startup": "-",
@@ -865,7 +865,7 @@
   },
   {
     "name": "Brute Force Attack",
-    "input": "↗ LP",
+    "input": "↗ LP [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -877,7 +877,7 @@
   },
   {
     "name": "Image Cutter",
-    "input": "↗ RP",
+    "input": "↗ RP [[ICON:heat-engager]] [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Heat Engager, Homing",
     "startup": "-",
@@ -889,7 +889,7 @@
   },
   {
     "name": "Cradle Star",
-    "input": "↗ LK RP",
+    "input": "↗ LK on hit or block RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -973,7 +973,7 @@
   },
   {
     "name": "Killer Worm Virus",
-    "input": "→ → (Hold) LP+RP",
+    "input": "→ → (Hold) LP+RP (Counter Hit)",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1021,7 +1021,7 @@
   },
   {
     "name": "Thruster Double Punch",
-    "input": "→ (Hold) LP+RP",
+    "input": "While running → (Hold) LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1081,7 +1081,7 @@
   },
   {
     "name": "Spear Fishing",
-    "input": "LP RP LK",
+    "input": "While rising LP RP LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1093,7 +1093,7 @@
   },
   {
     "name": "Digital Lift",
-    "input": "RP",
+    "input": "While rising RP [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -1105,7 +1105,7 @@
   },
   {
     "name": "Clockwork",
-    "input": "LK",
+    "input": "While rising LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1117,7 +1117,7 @@
   },
   {
     "name": "Clockwork Spring Middle",
-    "input": "LK",
+    "input": "During Clockwork LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1129,7 +1129,7 @@
   },
   {
     "name": "Clockwork Spring Low",
-    "input": "↓ LK",
+    "input": "During Clockwork ↓ LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1141,7 +1141,7 @@
   },
   {
     "name": "Key Smash",
-    "input": "RK",
+    "input": "While rising RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1153,7 +1153,7 @@
   },
   {
     "name": "Cute But Deadly",
-    "input": "LP+RP",
+    "input": "While rising LP+RP [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -1165,7 +1165,7 @@
   },
   {
     "name": "Sad Hound",
-    "input": "LP+RP",
+    "input": "While crouching LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1177,7 +1177,7 @@
   },
   {
     "name": "Happy Propeller",
-    "input": "RK LP+RP",
+    "input": "During sidestep RK LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1189,7 +1189,7 @@
   },
   {
     "name": "Goody Two Shoes",
-    "input": "RK",
+    "input": "Back facing opponent RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1213,7 +1213,7 @@
   },
   {
     "name": "Shredder",
-    "input": "LP",
+    "input": "During Destructive Form LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1225,7 +1225,7 @@
   },
   {
     "name": "Shredding Uppercut",
-    "input": "RP",
+    "input": "During Destructive Form RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1237,7 +1237,7 @@
   },
   {
     "name": "Shredding Sky Punch",
-    "input": "RP LP",
+    "input": "During Destructive Form RP on hit LP [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -1249,7 +1249,7 @@
   },
   {
     "name": "Death Marionette",
-    "input": "LP+RP",
+    "input": "During Destructive Form LP+RP [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -1261,7 +1261,7 @@
   },
   {
     "name": "Hertz Blade",
-    "input": "→ LP",
+    "input": "During Destructive Form → LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1273,7 +1273,7 @@
   },
   {
     "name": "Gigahertz Storm",
-    "input": "→ RP LP RP",
+    "input": "During Destructive Form → RP LP RP [[ICON:heat-engager]]",
     "damage": "-",
     "type": "Heat Engager",
     "startup": "-",
@@ -1285,7 +1285,7 @@
   },
   {
     "name": "Hertz Blade - Diablo",
-    "input": "→ LP+RP LP+RP",
+    "input": "During Destructive Form → LP+RP LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1297,7 +1297,7 @@
   },
   {
     "name": "Hertz Blade - Scud",
-    "input": "↓ LP",
+    "input": "During Destructive Form ↓ LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1309,7 +1309,7 @@
   },
   {
     "name": "Clock Boosting",
-    "input": "↓ RP",
+    "input": "During Destructive Form ↓ RP [[ICON:homing-attack]]",
     "damage": "-",
     "type": "Homing",
     "startup": "-",
@@ -1321,7 +1321,7 @@
   },
   {
     "name": "Hertz Blade - Tomahawk",
-    "input": "← RP LP",
+    "input": "During Destructive Form ← RP LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1333,7 +1333,7 @@
   },
   {
     "name": "Hertz Blade - Aegis",
-    "input": "↗ RP",
+    "input": "During Destructive Form ↗ RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1345,7 +1345,7 @@
   },
   {
     "name": "Spindle Slash",
-    "input": "↗ LP+RP",
+    "input": "During Destructive Form ↗ LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1357,7 +1357,7 @@
   },
   {
     "name": "Hertz Blade - Flare",
-    "input": "LP RP",
+    "input": "During Destructive Form with back facing opponent LP (or RP )",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1369,7 +1369,7 @@
   },
   {
     "name": "Idling",
-    "input": "LK",
+    "input": "During Destructive Form LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1381,7 +1381,7 @@
   },
   {
     "name": "Dual Boot",
-    "input": "→ LK",
+    "input": "During Destructive Form → LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1393,7 +1393,7 @@
   },
   {
     "name": "Evasive Action",
-    "input": "↓ LK",
+    "input": "During Destructive Form ↓ LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1405,7 +1405,7 @@
   },
   {
     "name": "Evasive Slash",
-    "input": "↓ LK LP",
+    "input": "During Destructive Form ↓ LK LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1417,7 +1417,7 @@
   },
   {
     "name": "Retro Rockets",
-    "input": "← LK",
+    "input": "During Destructive Form ← LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1429,7 +1429,7 @@
   },
   {
     "name": "Move Forward",
-    "input": "→ →",
+    "input": "During Destructive Form → →",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1441,7 +1441,7 @@
   },
   {
     "name": "Move Back",
-    "input": "← ←",
+    "input": "During Destructive Form ← ←",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1453,7 +1453,7 @@
   },
   {
     "name": "Boot",
-    "input": "→ LK+RK",
+    "input": "→ LK+RK ,etc.",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1465,7 +1465,7 @@
   },
   {
     "name": "Abort",
-    "input": "↓ (Hold) ← (Hold)",
+    "input": "During Boot ↓ (Hold) (or ← (Hold) )",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1477,7 +1477,7 @@
   },
   {
     "name": "Hard Reset",
-    "input": "LP RP LP LK+RK",
+    "input": "During Boot LP RP LP LK+RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1489,7 +1489,7 @@
   },
   {
     "name": "Linear Elbow",
-    "input": "RP",
+    "input": "During Boot RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1501,7 +1501,7 @@
   },
   {
     "name": "Eject Slider",
-    "input": "LK",
+    "input": "During Boot LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1513,7 +1513,7 @@
   },
   {
     "name": "Upstream",
-    "input": "RK",
+    "input": "During Boot RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1525,7 +1525,7 @@
   },
   {
     "name": "Wire Clipper",
-    "input": "LP+RP",
+    "input": "During Boot LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1537,7 +1537,7 @@
   },
   {
     "name": "Dual Boot",
-    "input": "→ LK",
+    "input": "During Destructive Form → LK ,etc.",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1549,7 +1549,7 @@
   },
   {
     "name": "Thruster Left",
-    "input": "LP",
+    "input": "During Dual Boot LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1561,7 +1561,7 @@
   },
   {
     "name": "Thruster Right - Burst",
-    "input": "RP LP",
+    "input": "During Dual Boot RP LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1573,7 +1573,7 @@
   },
   {
     "name": "Eject Slider",
-    "input": "LK",
+    "input": "During Dual Boot LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1585,7 +1585,7 @@
   },
   {
     "name": "Upstream",
-    "input": "RK",
+    "input": "During Dual Boot RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1597,7 +1597,7 @@
   },
   {
     "name": "Thruster Drill",
-    "input": "LP+RP",
+    "input": "During Dual Boot LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1609,7 +1609,7 @@
   },
   {
     "name": "Heartbeat Disabler",
-    "input": "→ LP",
+    "input": "During Dual Boot → LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1621,7 +1621,7 @@
   },
   {
     "name": "Shut Down",
-    "input": "→ RP RP",
+    "input": "During Dual Boot → RP RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1633,7 +1633,7 @@
   },
   {
     "name": "Backup",
-    "input": "↙ LP",
+    "input": "↙ LP ,etc.",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1645,7 +1645,7 @@
   },
   {
     "name": "Recovery Hook",
-    "input": "LP",
+    "input": "During Backup LP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1657,7 +1657,7 @@
   },
   {
     "name": "Rapid Rocket Punch",
-    "input": "RP",
+    "input": "During Backup RP [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -1669,7 +1669,7 @@
   },
   {
     "name": "Meteor Kick",
-    "input": "LK",
+    "input": "During Backup LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1681,7 +1681,7 @@
   },
   {
     "name": "Uplink Knee",
-    "input": "RK",
+    "input": "During Backup RK [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -1693,7 +1693,7 @@
   },
   {
     "name": "Rocket Punch",
-    "input": "LP+RP",
+    "input": "During Backup LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1705,7 +1705,7 @@
   },
   {
     "name": "Trigger Shuffle",
-    "input": "LP+LK",
+    "input": "Approach opponent LP+LK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1717,7 +1717,7 @@
   },
   {
     "name": "Back Door",
-    "input": "RP+RK",
+    "input": "Approach opponent RP+RK",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1729,7 +1729,7 @@
   },
   {
     "name": "Compression",
-    "input": "LP+LK RP+RK",
+    "input": "Approach opponent from left side LP+LK (or RP+RK )",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1741,7 +1741,7 @@
   },
   {
     "name": "Hat Trick",
-    "input": "LP+LK RP+RK",
+    "input": "Approach opponent from right side LP+LK (or RP+RK )",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1753,7 +1753,7 @@
   },
   {
     "name": "Random Typing",
-    "input": "LP+LK RP+RK",
+    "input": "Approach opponent from behind LP+LK (or RP+RK )",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1765,7 +1765,7 @@
   },
   {
     "name": "Spam Bomb",
-    "input": "↗ LP+RP",
+    "input": "Approach opponent ↗ LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1777,7 +1777,7 @@
   },
   {
     "name": "Double Bull Shoot",
-    "input": "↙ LP+RP",
+    "input": "While crouching ↙ LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1789,7 +1789,7 @@
   },
   {
     "name": "Model Change",
-    "input": "← LP+LK ← RP+RK",
+    "input": "Time with opponent high attack ← LP+LK (or ← RP+RK )",
     "damage": "-",
     "type": "-",
     "startup": "-",
@@ -1801,7 +1801,7 @@
   },
   {
     "name": "Low Parry",
-    "input": "↘ (Hold)",
+    "input": "Time with opponent low attack ↘ (Hold) [[ICON:tornado-move]]",
     "damage": "-",
     "type": "Tornado",
     "startup": "-",
@@ -1813,7 +1813,7 @@
   },
   {
     "name": "Ground Rocket Punch",
-    "input": "↙ LP+RP",
+    "input": "While opponent is down ↙ LP+RP",
     "damage": "-",
     "type": "-",
     "startup": "-",
