@@ -400,9 +400,38 @@ function ComboCard({ combo, controlType, index }) {
     }}>
       {/* Left accent bar — colored by category */}
       {(() => {
-        const catCol = { normal: "#94a3b8,#cbd5e1", jump: "#3b82f6,#60a5fa", throw: "#f97316,#fb923c", special: "#8b5cf6,#a78bfa", combo: "#e63b2e,#ff8c00", fatal_blow: "#eab308,#fbbf24", brutality: "#9333ea,#c026d3", fatality: "#dc2626,#ff0000", super: "#f59e0b,#fbbf24", rage: "#ef4444,#f97316", overdrive: "#06b6d4,#0ea5e9" };
-        const grad = catCol[combo.category] || "e63b2e,#ff8c00";
-        return <div style={{ position: "absolute", top: 0, left: 0, width: 3, height: "100%", background: `linear-gradient(180deg, #${grad})` }} />;
+        const catCol = {
+          normal: "#94a3b8,#cbd5e1",
+          jump: "#3b82f6,#60a5fa",
+          throw: "#f97316,#fb923c",
+          special: "#8b5cf6,#a78bfa",
+          combo: "#e63b2e,#ff8c00",
+          fatal_blow: "#eab308,#fbbf24",
+          brutality: "#9333ea,#c026d3",
+          fatality: "#dc2626,#ff0000",
+          super: "#f59e0b,#fbbf24",
+          rage: "#ef4444,#f97316",
+          overdrive: "#06b6d4,#0ea5e9",
+
+          // Tekken 8 categories
+          "Main Techniques": "#e63b2e,#ff8c00",
+          "Heat Moves": "#ff8c00,#f59e0b",
+          "Rage Moves": "#ef4444,#dc2626",
+          "Normal Moves": "#94a3b8,#cbd5e1",
+          "Special Moves": "#8b5cf6,#a78bfa",
+          "Moves While Crouching": "#3b82f6,#60a5fa",
+          "Moves During Sidestep": "#06b6d4,#0ea5e9",
+          "Moves While Facing Backward": "#f59e0b,#fbbf24",
+          "Moves During Destructive Form": "#d946ef,#f472b6",
+          "Moves During Boot": "#10b981,#34d399",
+          "Moves During Dual Boot": "#22c55e,#86efac",
+          "Moves During Backup": "#6366f1,#818cf8",
+          "Throws": "#f97316,#fb923c",
+          "Attack Reversals": "#ec4899,#f472b6",
+          "Moves While Opponent is Down": "#64748b,#94a3b8"
+        };
+        const grad = catCol[combo.category] || "#e63b2e,#ff8c00";
+        return <div style={{ position: "absolute", top: 0, left: 0, width: 3, height: "100%", background: `linear-gradient(180deg, ${grad})` }} />;
       })()}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
         <span style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 15, color: "#ff8c00", textTransform: "uppercase", letterSpacing: 1, flex: 1, marginRight: 8 }}>
@@ -411,8 +440,39 @@ function ComboCard({ combo, controlType, index }) {
         <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
           {/* Category badge */}
           {(() => {
-            const cfg = { normal: ["Normal", "#94a3b8"], jump: ["Jump", "#3b82f6"], throw: ["Throw", "#f97316"], special: ["Special", "#8b5cf6"], combo: ["Combo", "#e63b2e"], fatal_blow: ["Fatal Blow", "#eab308"], brutality: ["Brutality", "#9333ea"], fatality: ["Fatality", "#dc2626"], super: ["Super", "#f59e0b"], rage: ["Rage", "#ef4444"], overdrive: ["OD", "#06b6d4"], taunt: ["Taunt", "#22d3ee"], breaker: ["Breaker", "#fb7185"] };
-            const [label, col] = cfg[combo.category] || ["?", "#666"];
+            const cfg = {
+              normal: ["Normal", "#94a3b8"],
+              jump: ["Jump", "#3b82f6"],
+              throw: ["Throw", "#f97316"],
+              special: ["Special", "#8b5cf6"],
+              combo: ["Combo", "#e63b2e"],
+              fatal_blow: ["Fatal Blow", "#eab308"],
+              brutality: ["Brutality", "#9333ea"],
+              fatality: ["Fatality", "#dc2626"],
+              super: ["Super", "#f59e0b"],
+              rage: ["Rage", "#ef4444"],
+              overdrive: ["OD", "#06b6d4"],
+              taunt: ["Taunt", "#22d3ee"],
+              breaker: ["Breaker", "#fb7185"],
+
+              // Tekken 8 categories
+              "Main Techniques": ["Main", "#e63b2e"],
+              "Heat Moves": ["Heat", "#ff8c00"],
+              "Rage Moves": ["Rage", "#ef4444"],
+              "Normal Moves": ["Normal", "#94a3b8"],
+              "Special Moves": ["Special", "#8b5cf6"],
+              "Moves While Crouching": ["Crouching", "#3b82f6"],
+              "Moves During Sidestep": ["Sidestep", "#06b6d4"],
+              "Moves While Facing Backward": ["Backturn", "#f59e0b"],
+              "Moves During Destructive Form": ["Destructive", "#d946ef"],
+              "Moves During Boot": ["Boot", "#10b981"],
+              "Moves During Dual Boot": ["Dual Boot", "#22c55e"],
+              "Moves During Backup": ["Backup", "#6366f1"],
+              "Throws": ["Throw", "#f97316"],
+              "Attack Reversals": ["Reversal", "#ec4899"],
+              "Moves While Opponent is Down": ["Ondown", "#64748b"]
+            };
+            const [label, col] = cfg[combo.category] || [combo.category || "?", "#666"];
             return <span style={{ fontSize: 10, fontFamily: "'Rajdhani',sans-serif", fontWeight: 700, padding: "2px 7px", borderRadius: 20, background: col + "22", color: col, border: `1px solid ${col}44` }}>{label}</span>;
           })()}
           {/* Difficulty badge — only for combos */}
@@ -759,6 +819,7 @@ export default function FightingGuide() {
       ["Moves While Facing Backward", "Moves While Facing Backward"],
       ["Moves During Destructive Form", "Moves During Destructive Form"],
       ["Moves During Boot", "Moves During Boot"],
+      ["Moves During Dual Boot", "Moves During Dual Boot"],
       ["Moves During Backup", "Moves During Backup"],
       ["Throws", "Throws"],
       ["Attack Reversals", "Attack Reversals"],
@@ -1064,7 +1125,38 @@ export default function FightingGuide() {
               <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap" }}>
                 {GAME_CATS[selectedGame].map(([key, label]) => {
                   const isActive = activeCategory === key;
-                  const catColors = { normal: "#94a3b8", jump: "#3b82f6", throw: "#f97316", special: "#8b5cf6", combo: "#e63b2e", fatal_blow: "#eab308", brutality: "#9333ea", fatality: "#dc2626", super: "#f59e0b", rage: "#ef4444", overdrive: "#06b6d4", taunt: "#22d3ee", breaker: "#fb7185" };
+                  const catColors = {
+                    normal: "#94a3b8",
+                    jump: "#3b82f6",
+                    throw: "#f97316",
+                    special: "#8b5cf6",
+                    combo: "#e63b2e",
+                    fatal_blow: "#eab308",
+                    brutality: "#9333ea",
+                    fatality: "#dc2626",
+                    super: "#f59e0b",
+                    rage: "#ef4444",
+                    overdrive: "#06b6d4",
+                    taunt: "#22d3ee",
+                    breaker: "#fb7185",
+
+                    // Tekken 8 categories
+                    "Main Techniques": "#e63b2e",
+                    "Heat Moves": "#ff8c00",
+                    "Rage Moves": "#ef4444",
+                    "Normal Moves": "#94a3b8",
+                    "Special Moves": "#8b5cf6",
+                    "Moves While Crouching": "#3b82f6",
+                    "Moves During Sidestep": "#06b6d4",
+                    "Moves While Facing Backward": "#f59e0b",
+                    "Moves During Destructive Form": "#d946ef",
+                    "Moves During Boot": "#10b981",
+                    "Moves During Dual Boot": "#22c55e",
+                    "Moves During Backup": "#6366f1",
+                    "Throws": "#f97316",
+                    "Attack Reversals": "#ec4899",
+                    "Moves While Opponent is Down": "#64748b"
+                  };
                   const col = catColors[key] || "#e63b2e";
                   return (
                     <button key={key} onClick={() => setActiveCategory(key)} style={{
