@@ -249,12 +249,12 @@ function ButtonToken({ token, controlType }) {
     if (token.startsWith("[[ICON:")) {
       const key = token.slice(7, -2);
       const src = MOVE_ICONS[key];
-      if (src) return <img src={src} alt={key} title={key} style={{ width: 20, height: 20, objectFit: "contain", verticalAlign: "middle", margin: "0 2px", filter: "drop-shadow(0 0 3px rgba(255,140,0,0.6))" }} />;
-      return <span style={{ color: "#f97316", fontSize: 11, fontFamily: "monospace" }}>[{key}]</span>;
+      if (src) return <img src={src} alt={key} title={key} style={{ width: 35, height: 35, objectFit: "contain", verticalAlign: "middle", margin: "0 2px", filter: "drop-shadow(0 0 3px rgba(255,140,0,0.6))" }} />;
+      return <span style={{ color: "#16f1f9", fontSize: 11, fontFamily: "monospace" }}>[{key}]</span>;
     }
     if (["↑", "↓", "←", "→", "↗", "↘", "↙", "↖"].includes(token)) return <ArcadeArrow dir={token} size={28} />;
     // Direct lookup in dot map (covers PS symbols, Tekken single and compound buttons)
-    if (ARCADE_DOT_MAP[token]) return <ArcadeButton label={token} size={30} />;
+    if (ARCADE_DOT_MAP[token]) return <ArcadeButton label={token} size={35} />;
     // Handle compound Tekken tokens joined by "+" that aren't pre-defined (e.g. LP+RP+RK)
     if (token.includes("+")) {
       const parts = token.split("+");
@@ -263,11 +263,21 @@ function ButtonToken({ token, controlType }) {
         if (!d) return acc;
         return acc.map((v, i) => v || d[i] ? 1 : 0);
       }, [0, 0, 0, 0]);
-      if (combined.some(v => v)) return <DotGrid dots={combined} size={30} />;
+      if (combined.some(v => v)) {
+        return (
+          <span style={{
+            display: "inline-flex",
+            transform: "rotate(-15deg)",
+            transformOrigin: "center"
+          }}>
+            <DotGrid dots={combined} size={35} />
+          </span>
+        );
+      }
     }
     if (token === ",") return <ArcadeSep />;
     if (token === "+") return <span style={{ color: "#22c55e", fontSize: 14, fontWeight: 700, margin: "0 2px" }}>+</span>;
-    return <span style={{ color: "#aaa", fontSize: 13, fontFamily: "monospace", margin: "0 2px" }}>{token}</span>;
+    return <span style={{ color: "#aaa", fontSize: 16, fontFamily: "monospace", margin: "0 0px" }}>{token}</span>;
   }
 
   // ── PS mode ──────────────────────────────────────────────────────────────────
@@ -282,14 +292,14 @@ function ButtonToken({ token, controlType }) {
     if (token === "R2") return <PSBumper label="R2" size={s} />;
     // Tekken notation → PS
     const tekkenPS = {
-      "LP":           <PSSquare size={s} />,
-      "RP":           <PSTriangle size={s} />,
-      "LK":           <PSCircle size={s} />,
-      "RK":           <PSCross size={s} />,
-      "LP+RP":        <PSBumper label="L1" size={s} />,
-      "LK+RK":        <PSBumper label="L2" size={s} />,
-      "RP+LK":        <PSBumper label="R1" size={s} />,
-      "LP+RP+LK+RK":  <PSBumper label="R2" size={s} />,
+      "LP": <PSSquare size={s} />,
+      "RP": <PSTriangle size={s} />,
+      "LK": <PSCircle size={s} />,
+      "RK": <PSCross size={s} />,
+      "LP+RP": <PSBumper label="L1" size={s} />,
+      "LK+RK": <PSBumper label="L2" size={s} />,
+      "RP+LK": <PSBumper label="R1" size={s} />,
+      "LP+RP+LK+RK": <PSBumper label="R2" size={s} />,
     };
     if (tekkenPS[token]) return tekkenPS[token];
   }
@@ -305,14 +315,14 @@ function ButtonToken({ token, controlType }) {
     if (token === "RT") return <XboxBumper label="RT" size={s} />;
     // Tekken notation → Xbox
     const tekkenXbox = {
-      "LP":           <XboxX size={s} />,
-      "RP":           <XboxY size={s} />,
-      "LK":           <XboxB size={s} />,
-      "RK":           <XboxA size={s} />,
-      "LP+RP":        <XboxBumper label="LB" size={s} />,
-      "LK+RK":        <XboxBumper label="LT" size={s} />,
-      "RP+LK":        <XboxBumper label="RB" size={s} />,
-      "LP+RP+LK+RK":  <XboxBumper label="RT" size={s} />,
+      "LP": <XboxX size={s} />,
+      "RP": <XboxY size={s} />,
+      "LK": <XboxB size={s} />,
+      "RK": <XboxA size={s} />,
+      "LP+RP": <XboxBumper label="LB" size={s} />,
+      "LK+RK": <XboxBumper label="LT" size={s} />,
+      "RP+LK": <XboxBumper label="RB" size={s} />,
+      "LP+RP+LK+RK": <XboxBumper label="RT" size={s} />,
     };
     if (tekkenXbox[token]) return tekkenXbox[token];
   }
@@ -327,7 +337,7 @@ function ButtonToken({ token, controlType }) {
   if (token === "~") return <span style={{ color: "#e63b2e", fontSize: 14, fontWeight: 700, margin: "0 1px" }}>~</span>;
   if (token === "+") return <span style={{ color: "#ff8c00", fontSize: 14, fontWeight: 700, margin: "0 1px" }}>+</span>;
   if (token === ",") return <span style={{ color: "#fff", fontSize: 16, margin: "0 4px", fontWeight: 700 }}>,</span>;
-  return <span style={{ color: "#aaa", fontSize: 13, fontFamily: "monospace", margin: "0 1px" }}>{token}</span>;
+  return <span style={{ color: "#eae7e7", fontSize: 16, fontFamily: "monospace", margin: "0 1px" }}>{token}</span>;
 }
 
 function tokeniseInput(input) {
@@ -368,7 +378,11 @@ function ComboInput({ input, controlType }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", padding: "6px 0" }}>
       {tokeniseInput(input).map((tok, i) => (
-        <span key={i} style={{ display: "inline-flex", alignItems: "center" }}>
+        <span key={i} style={{
+          display: "inline-flex",
+          alignItems: "center",
+          ...(controlType === "Arcade" ? { margin: "6px 2px" } : {})
+        }}>
           <ButtonToken token={tok} controlType={controlType} />
         </span>
       ))}
@@ -814,7 +828,7 @@ export default function FightingGuide() {
           <ArcadeArrow key={d} dir={d} size={22} />
         ))}
         <ArcadeSep />
-        <span style={{ fontSize: 10, color: "#555", fontFamily: "monospace" }}>= следующий</span>
+        <span style={{ fontSize: 16, color: "#555", fontFamily: "monospace" }}>= следующий</span>
       </div>
     </div>
   );
