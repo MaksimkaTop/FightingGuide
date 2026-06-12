@@ -1,0 +1,60 @@
+{
+  "Jin Kazama": [
+    {
+      "name": "Twin Jabs",
+      "input": "□ □",
+      "damage": "120",
+      "difficulty": "Easy",
+      "description": "1,2 — базовая двухударная строка",
+      "category": "combo"
+    },
+    {
+      "name": "Laser Scraper",
+      "input": "→ → □",
+      "damage": "155",
+      "difficulty": "Easy",
+      "description": "ff+2 — рывок апперкот",
+      "category": "combo"
+    },
+    {
+      "name": "WGF Launch",
+      "input": "→ N ↓ ↘ □",
+      "damage": "200",
+      "difficulty": "Medium",
+      "description": "Wind God Fist — основной лаунчер",
+      "category": "combo"
+    },
+    {
+      "name": "F2 String",
+      "input": "→ □ □",
+      "damage": "230",
+      "difficulty": "Medium",
+      "description": "f+2,1 — мощная двухударная строка",
+      "category": "combo"
+    },
+    {
+      "name": "Combo Route",
+      "input": "→ N ↓ ↘ □, □ □, → → □",
+      "damage": "280",
+      "difficulty": "Hard",
+      "description": "WGF лаунч, джеб строка, Laser Scraper финиш",
+      "category": "combo"
+    },
+    {
+      "name": "EWGF Route",
+      "input": "→ N ↓ ↘ □ (perfect), ↓ △, □ □, → N ↓ ↘ □",
+      "damage": "340",
+      "difficulty": "Hard",
+      "description": "Идеальный EWGF, d+3, строка, WGF финиш",
+      "category": "combo"
+    },
+    {
+      "category": "rage",
+      "name": "Rage Art",
+      "input": "← + □ + ✕",
+      "damage": "250",
+      "difficulty": "Easy",
+      "description": "Rage Art — супер атака при низком HP, имеет броню"
+    }
+  ]
+}

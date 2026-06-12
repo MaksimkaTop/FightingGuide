@@ -627,12 +627,49 @@ export default function FightingGuide() {
 
   // Categories per game
   const GAME_CATS = {
-    "Mortal Kombat 1":     [["all","All"],["normal","Normal"],["jump","Jump"],["throw","Throws"],["special","Special"],["combo","Combo"],["fatal_blow","Fatal Blow"],["brutality","Brutality"],["fatality","Fatality"]],
-    "Street Fighter 6":    [["all","Все"],["combo","Комбо"],["super","Супер-арты"]],
-    "Tekken 8":            [["all","Все"],["combo","Комбо"],["rage","Rage Art"]],
-    "Guilty Gear Strive":  [["all","Все"],["combo","Комбо"],["overdrive","Overdrive"]],
-    "Dragon Ball FighterZ":[["all","Все"],["combo","Комбо"],["super","Суперы"]],
-    "Fatal Fury: City of the Wolves":[["all","Все"],["combo","Комбо"],["rev_art","REV Arts"],["super","Супер"]],
+    "Mortal Kombat 1":     [
+        ["all","All"],
+        ["normal","Normal"],
+        ["jump","Jump"],
+        ["throw","Throws"],
+        ["special","Special"],
+        ["combo","Combo"],
+        ["fatal_blow","Fatal Blow"],
+        ["brutality","Brutality"],
+        ["fatality","Fatality"]],
+    "Street Fighter 6":    [
+        ["all","Все"],
+        ["combo","Комбо"],
+        ["super","Суперы"]],
+    "Tekken 8":            [
+        ["all","Все"],
+        ["Main Techniques","Main Techniques"],
+        ["Heat Moves","Heat Moves"],
+        ["Rage Moves","Rage Moves"],
+        ["Normal Moves","Normal Moves"],
+        ["Special Moves","Special Moves"],
+        ["Moves While Crouching","Moves While Crouching"],
+        ["Moves During Sidestep","Moves During Sidestep"],
+        ["Moves While Facing Backward","Moves While Facing Backward"],
+        ["Moves During Destructive Form","Moves During Destructive Form"],
+        ["Moves During Boot","Moves During Boot"],
+        ["Moves During Backup","Moves During Backup"],
+        ["Throws","Throws"],
+        ["Attack Reversals","Attack Reversals"],
+        ["Moves While Opponent is Down","Moves While Opponent is Down"]],
+    "Guilty Gear Strive":  [
+        ["all","Все"],
+        ["combo","Комбо"],
+        ["overdrive","Overdrive"]],
+    "Dragon Ball FighterZ":[
+        ["all","Все"],
+        ["combo","Комбо"],
+        ["super","Суперы"]],
+    "Fatal Fury: City of the Wolves":[
+        ["all","Все"],
+        ["combo","Комбо"],
+        ["rev_art","REV Arts"],
+        ["super","Супер"]],
   };
 
   const selectGame = (game) => { setSelectedGame(game); setSelectedChar(null); setCombos([]); setActiveCategory("all"); setScreen("chars"); };
@@ -740,7 +777,9 @@ export default function FightingGuide() {
         {screen === "home" && (
           <div>
             <div style={{ color: "#666", fontSize: 13, marginBottom: 16, letterSpacing: 1, textTransform: "uppercase" }}>Выбери файтинг</div>
-            {Object.entries(FIGHTERS_DB).map(([game, info], i) => (
+            {Object.entries(FIGHTERS_DB)
+              .filter(([game]) => ["Mortal Kombat 1", "Street Fighter 6", "Tekken 8"].includes(game))
+              .map(([game, info], i) => (
               <button key={game} onClick={() => selectGame(game)} style={{
                 width: "100%", background: "linear-gradient(135deg, #1a1a2e, #16213e)",
                 border: "1px solid #e63b2e22", borderRadius: 12, padding: "12px 14px",
