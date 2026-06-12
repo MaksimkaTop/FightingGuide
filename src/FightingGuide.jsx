@@ -126,6 +126,7 @@ function ArcadeDir({ dir, size = 24 }) {
 }
 
 const ARCADE_DOT_MAP = {
+    // PS symbols
     "□":  [1,0,0,0],  // LP  (1)
     "△":  [0,1,0,0],  // RP  (2)
     "○":  [0,0,1,0],  // LK  (3)
@@ -134,6 +135,20 @@ const ARCADE_DOT_MAP = {
     "L2": [0,0,1,1],  // LK+RK (3+4)
     "R1": [0,1,1,0],  // RP+LK (2+3)
     "R2": [1,1,1,1],  // All   (1+2+3+4)
+    // Tekken notation
+    "LP":    [1,0,0,0],  // 1
+    "RP":    [0,1,0,0],  // 2
+    "LK":    [0,0,1,0],  // 3
+    "RK":    [0,0,0,1],  // 4
+    "LP+RP": [1,1,0,0],  // 1+2
+    "LK+RK": [0,0,1,1],  // 3+4
+    "RP+LK": [0,1,1,0],  // 2+3
+    "LP+RK": [1,0,0,1],  // 1+4
+    "LP+LK": [1,0,1,0],  // 1+3
+    "RP+RK": [0,1,0,1],  // 2+4
+    "LP+RP+LK": [1,1,1,0],
+    "LP+RP+RK": [1,1,0,1],
+    "LP+RP+LK+RK": [1,1,1,1],
 };
 
 const XBOX_DOT_MAP = {
@@ -214,11 +229,18 @@ function ButtonToken({ token, controlType }) {
     // ── Arcade mode ─────────────────────────────────────────────────────────────
     if (controlType === "Arcade") {
         if (["↑","↓","←","→","↗","↘","↙","↖"].includes(token)) return <ArcadeArrow dir={token} size={28}/>;
-        const arcadeMap = {
-            "□":"□","△":"△","○":"○","✕":"✕",
-            "L1":"L1","L2":"L2","R1":"R1","R2":"R2",
-        };
-        if (arcadeMap[token]) return <ArcadeButton label={token} size={30}/>;
+        // Direct lookup in dot map (covers PS symbols, Tekken single and compound buttons)
+        if (ARCADE_DOT_MAP[token]) return <ArcadeButton label={token} size={30}/>;
+        // Handle compound Tekken tokens joined by "+" that aren't pre-defined (e.g. LP+RP+RK)
+        if (token.includes("+")) {
+            const parts = token.split("+");
+            const combined = parts.reduce((acc, p) => {
+                const d = ARCADE_DOT_MAP[p];
+                if (!d) return acc;
+                return acc.map((v, i) => v || d[i] ? 1 : 0);
+            }, [0,0,0,0]);
+            if (combined.some(v => v)) return <DotGrid dots={combined} size={30}/>;
+        }
         if (token === ",") return <ArcadeSep/>;
         if (token === "+") return <span style={{ color:"#22c55e", fontSize:14, fontWeight:700, margin:"0 2px" }}>+</span>;
         return <span style={{ color:"#aaa", fontSize:13, fontFamily:"monospace", margin:"0 2px" }}>{token}</span>;
